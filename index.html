@@ -710,6 +710,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="publishToRenderGitHubApi(true)" class="px-3 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                            <i class="fa-brands fa-github"></i>
+                            <span>Publier GitHub (Render)</span>
+                        </button>
                         <button type="button" onclick="exportFullSiteConfigJson()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-file-export"></i>
                             <span>Exporter JSON (Publier)</span>
@@ -979,6 +983,25 @@
                             </div>
                         </div>
 
+                        <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 space-y-3">
+                            <div class="text-sm font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center gap-2">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Render API — Synchronisation automatique GitHub JSON</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">URL Render API</label>
+                                    <input type="url" id="cfgRenderApiUrlInput" placeholder="https://your-api-service.onrender.com"
+                                           class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Admin PIN (x-admin-pin)</label>
+                                    <input type="password" id="cfgRenderApiPinInput" placeholder="Optionnel si ADMIN_PIN non défini"
+                                           class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                </div>
+                            </div>
+                        </div>
+
                         <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-3">
                                 <div>
@@ -1013,8 +1036,83 @@
 
     <script>
 // =========================================================================
-// ربط Appwrite TablesDB مع معالجة CORS هادئة وبديل فوري محلي / JSON
+// ربط Render GitHub API مع Appwrite TablesDB وبديل فوري محلي / JSON
 // =========================================================================
+const STORAGE_KEY_RENDER_API_URL = 'cybinfinitypro_render_api_url_v1';
+const STORAGE_KEY_RENDER_API_PIN = 'cybinfinitypro_render_api_pin_v1';
+const DEFAULT_RENDER_API_URL = 'https://YOUR-API-SERVICE.onrender.com';
+
+function getRenderApiUrl() {
+    try {
+        return (localStorage.getItem(STORAGE_KEY_RENDER_API_URL) || DEFAULT_RENDER_API_URL || '').trim().replace(/\/+$/, '');
+    } catch (e) {
+        return DEFAULT_RENDER_API_URL;
+    }
+}
+
+function getRenderApiPin() {
+    try {
+        return (localStorage.getItem(STORAGE_KEY_RENDER_API_PIN) || '').trim();
+    } catch (e) {
+        return '';
+    }
+}
+
+async function fetchConfigFromRenderApi() {
+    const baseUrl = getRenderApiUrl();
+    if (!baseUrl || baseUrl.includes('YOUR-API-SERVICE')) return null;
+    try {
+        const res = await fetch(`${baseUrl}/api/config?_=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        return await res.json();
+    } catch (e) {
+        return null;
+    }
+}
+
+async function publishToRenderGitHubApi(showFeedback = true, customApiUrl = '', customPin = '') {
+    const apiUrl = (customApiUrl || getRenderApiUrl()).trim().replace(/\/+$/, '');
+    const apiPin = (customPin || getRenderApiPin()).trim();
+
+    if (!apiUrl || apiUrl.includes('YOUR-API-SERVICE')) {
+        if (showFeedback) showToast('يرجى ضبط رابط Render API أولاً.');
+        return false;
+    }
+
+    try {
+        localStorage.setItem(STORAGE_KEY_RENDER_API_URL, apiUrl);
+        localStorage.setItem(STORAGE_KEY_RENDER_API_PIN, apiPin);
+    } catch (e) {}
+
+    const payload = buildFullSitePayload();
+    try {
+        const res = await fetch(`${apiUrl}/api/publish-config`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                ...(apiPin ? { 'x-admin-pin': apiPin } : {})
+            },
+            body: JSON.stringify({
+                config: payload,
+                message: 'Auto-update JSON from Admin Studio'
+            })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+            if (showFeedback) showToast(data.error || 'فشل النشر التلقائي إلى GitHub.');
+            return false;
+        }
+
+        localStorage.setItem('cybinfinitypro_last_remote_ts', String(data.updatedAt || payload.updatedAt));
+        if (showFeedback) showToast('تم تحديث ملف JSON في GitHub تلقائياً!');
+        return true;
+    } catch (e) {
+        if (showFeedback) showToast('تعذر الاتصال بـ Render API.');
+        return false;
+    }
+}
+
 const APPWRITE_CONFIG = {
     enabled: true,
     endpoint: 'https://fra.cloud.appwrite.io/v1',
@@ -1779,6 +1877,7 @@ function saveAllStateToStorage(markSync = true) {
             localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(nowTs));
             const sig = computeStateSignature({ announcements, services: SERVICES_DATA, pricing: DEVIS_PRICING, config: siteConfig });
             localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, sig);
+            publishToRenderGitHubApi(false).catch(() => {});
             pushConfigToAppwrite(false).catch(() => {});
         }
     } catch (e) {
@@ -2746,6 +2845,10 @@ function populateSettingsForm() {
     document.getElementById('cfgWhatsappNumberInput').value = siteConfig.whatsappNumber || '';
     document.getElementById('cfgHoursInput').value = siteConfig.openingHours || '';
     document.getElementById('cfgMapsUrlInput').value = siteConfig.mapsUrl || '';
+    const renderUrlInput = document.getElementById('cfgRenderApiUrlInput');
+    const renderPinInput = document.getElementById('cfgRenderApiPinInput');
+    if (renderUrlInput) renderUrlInput.value = getRenderApiUrl();
+    if (renderPinInput) renderPinInput.value = getRenderApiPin();
     const maintCb = document.getElementById('cfgMaintenanceModeInput');
     if (maintCb) maintCb.checked = !!siteConfig.maintenanceMode;
     syncMaintenanceBadgeUI();
@@ -2754,6 +2857,13 @@ function populateSettingsForm() {
 function saveSiteSettings(event) {
     event.preventDefault();
     const maintCb = document.getElementById('cfgMaintenanceModeInput');
+    const renderUrlInput = document.getElementById('cfgRenderApiUrlInput');
+    const renderPinInput = document.getElementById('cfgRenderApiPinInput');
+    try {
+        if (renderUrlInput) localStorage.setItem(STORAGE_KEY_RENDER_API_URL, renderUrlInput.value.trim().replace(/\/+$/, ''));
+        if (renderPinInput) localStorage.setItem(STORAGE_KEY_RENDER_API_PIN, renderPinInput.value.trim());
+    } catch (e) {}
+
     siteConfig = {
         ...siteConfig,
         brandName: document.getElementById('cfgBrandNameInput').value.trim() || 'Cybinfinitypro',
@@ -3323,7 +3433,10 @@ function refreshAllViewsInPlace() {
 async function checkRemoteConfigAndAutoSync(isInitialLoad = false) {
     if (window.location.protocol === 'file:') return false;
     try {
-        let parsed = await fetchConfigFromAppwrite();
+        let parsed = await fetchConfigFromRenderApi();
+        if (!parsed || typeof parsed !== 'object') {
+            parsed = await fetchConfigFromAppwrite();
+        }
         if (!parsed || typeof parsed !== 'object') {
             const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}`;
             const resp = await fetch(cacheBuster, { cache: 'no-store' });
@@ -3368,15 +3481,15 @@ window.addEventListener('storage', function(e) {
 });
 
 document.addEventListener('visibilitychange', function() {
-    if (document.visibilityState === 'visible' && !appwriteCorsBlocked) checkRemoteConfigAndAutoSync(false);
+    if (document.visibilityState === 'visible') checkRemoteConfigAndAutoSync(false);
 });
 
 window.addEventListener('focus', function() {
-    if (!appwriteCorsBlocked) checkRemoteConfigAndAutoSync(false);
+    checkRemoteConfigAndAutoSync(false);
 });
 
 setInterval(() => {
-    if (document.visibilityState === 'visible' && !appwriteCorsBlocked) checkRemoteConfigAndAutoSync(false);
+    if (document.visibilityState === 'visible') checkRemoteConfigAndAutoSync(false);
 }, 15000);
 
 document.addEventListener('DOMContentLoaded', async () => {
