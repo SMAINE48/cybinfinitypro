@@ -953,6 +953,30 @@
                             </div>
                         </div>
 
+                        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <div class="text-sm font-extrabold text-amber-700 dark:text-amber-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>Mode Maintenance (Page mantenance.html sur GitHub)</span>
+                                    </div>
+                                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
+                                        Lorsqu'il est activé, tout visiteur entrant sur le site voit automatiquement la page de maintenance chargée depuis GitHub.
+                                    </p>
+                                </div>
+                                <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-400/40 cursor-pointer select-none">
+                                    <input type="checkbox" id="cfgMaintenanceModeInput" onchange="toggleMaintenanceQuickSave(this.checked)" class="w-4 h-4 accent-amber-600 rounded">
+                                    <span id="cfgMaintenanceStatusLabel" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Désactivé</span>
+                                </label>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">URL du fichier mantenance.html (GitHub)</label>
+                                <input type="text" id="cfgMaintenanceUrlInput" required
+                                       placeholder="https://raw.githubusercontent.com/SMAINE48/cybinfinitypro/main/mantenance.html"
+                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            </div>
+                        </div>
+
                         <div class="flex items-center justify-between pt-2">
                             <span id="cfgSavedNotice" class="hidden text-xs font-bold text-emerald-600 dark:text-emerald-400">
                                 <i class="fa-solid fa-check-circle me-1"></i>Paramètres enregistrés avec succès !
@@ -1274,7 +1298,9 @@
             phonesDisplay: '+213 541 09 46 83 / +213 659 90 80 11',
             whatsappNumber: '213541094683',
             openingHours: '08:00 - 19:00',
-            mapsUrl: 'https://maps.app.goo.gl/hNP49oocmrHrzB3Z7'
+            mapsUrl: 'https://maps.app.goo.gl/hNP49oocmrHrzB3Z7',
+            maintenanceMode: false,
+            maintenanceUrl: 'https://raw.githubusercontent.com/SMAINE48/cybinfinitypro/main/mantenance.html'
         };
 
         const INITIAL_SERVICES_DATA = [
@@ -2738,6 +2764,9 @@
                 setTimeout(() => passInput.focus(), 50);
             }
             showToast('Déconnexion effectuée avec succès.');
+            if (siteConfig.maintenanceMode) {
+                enforceMaintenanceModeIfNeeded();
+            }
         }
 
         function switchAdminTab(tabName) {
@@ -3226,28 +3255,93 @@
             el.innerHTML = rows.join('') || `<div class="p-4 text-center text-xs text-slate-500">Aucun tarif défini.</div>`;
         }
 
+        function syncMaintenanceBadgeUI() {
+            const cb = document.getElementById('cfgMaintenanceModeInput');
+            const lbl = document.getElementById('cfgMaintenanceStatusLabel');
+            const active = !!(cb ? cb.checked : siteConfig.maintenanceMode);
+            if (lbl) {
+                lbl.textContent = active ? 'ACTIVÉ (En maintenance)' : 'Désactivé';
+                lbl.className = active
+                    ? 'text-xs font-extrabold text-amber-600 dark:text-amber-400'
+                    : 'text-xs font-extrabold text-slate-800 dark:text-slate-100';
+            }
+        }
+
+        function toggleMaintenanceQuickSave(checked) {
+            siteConfig.maintenanceMode = !!checked;
+            const urlInput = document.getElementById('cfgMaintenanceUrlInput');
+            if (urlInput && urlInput.value.trim()) {
+                siteConfig.maintenanceUrl = urlInput.value.trim();
+            }
+            saveAllStateToStorage();
+            syncMaintenanceBadgeUI();
+            showToast(checked ? 'Mode maintenance ACTIVÉ.' : 'Mode maintenance DÉSACTIVÉ.');
+        }
+
         function populateSettingsForm() {
             document.getElementById('cfgBrandNameInput').value = siteConfig.brandName || '';
             document.getElementById('cfgPhonesDisplayInput').value = siteConfig.phonesDisplay || '';
             document.getElementById('cfgWhatsappNumberInput').value = siteConfig.whatsappNumber || '';
             document.getElementById('cfgHoursInput').value = siteConfig.openingHours || '';
             document.getElementById('cfgMapsUrlInput').value = siteConfig.mapsUrl || '';
+            const maintCb = document.getElementById('cfgMaintenanceModeInput');
+            const maintUrl = document.getElementById('cfgMaintenanceUrlInput');
+            if (maintCb) maintCb.checked = !!siteConfig.maintenanceMode;
+            if (maintUrl) maintUrl.value = siteConfig.maintenanceUrl || DEFAULT_SITE_CONFIG.maintenanceUrl;
+            syncMaintenanceBadgeUI();
         }
 
         function saveSiteSettings(event) {
             event.preventDefault();
+            const maintCb = document.getElementById('cfgMaintenanceModeInput');
+            const maintUrl = document.getElementById('cfgMaintenanceUrlInput');
             siteConfig = {
                 brandName: document.getElementById('cfgBrandNameInput').value.trim() || 'Cybinfinitypro',
                 phonesDisplay: document.getElementById('cfgPhonesDisplayInput').value.trim(),
                 whatsappNumber: document.getElementById('cfgWhatsappNumberInput').value.trim().replace(/\D/g, ''),
                 openingHours: document.getElementById('cfgHoursInput').value.trim(),
-                mapsUrl: document.getElementById('cfgMapsUrlInput').value.trim()
+                mapsUrl: document.getElementById('cfgMapsUrlInput').value.trim(),
+                maintenanceMode: maintCb ? !!maintCb.checked : !!siteConfig.maintenanceMode,
+                maintenanceUrl: (maintUrl && maintUrl.value.trim()) ? maintUrl.value.trim() : DEFAULT_SITE_CONFIG.maintenanceUrl
             };
             saveAllStateToStorage();
             applySiteSettingsToDom();
+            syncMaintenanceBadgeUI();
             const notice = document.getElementById('cfgSavedNotice');
             notice.classList.remove('hidden');
             setTimeout(() => notice.classList.add('hidden'), 3000);
+            if (siteConfig.maintenanceMode) {
+                enforceMaintenanceModeIfNeeded();
+            }
+        }
+
+        async function enforceMaintenanceModeIfNeeded() {
+            if (!siteConfig.maintenanceMode) return;
+            const isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEY_ADMIN_AUTH) === '1';
+            if (isAdminLoggedIn) {
+                if (!document.getElementById('adminMaintNoticeBanner')) {
+                    const banner = document.createElement('div');
+                    banner.id = 'adminMaintNoticeBanner';
+                    banner.className = 'fixed bottom-5 start-5 z-[55] px-4 py-3 rounded-2xl bg-amber-600 text-white shadow-2xl flex items-center gap-3 text-xs font-extrabold';
+                    banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Mode Maintenance ACTIF pour les visiteurs</span><button type="button" onclick="openAdminModal(); switchAdminTab('settings');" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 cursor-pointer">Gérer</button>`;
+                    document.body.appendChild(banner);
+                }
+                return;
+            }
+
+            const targetUrl = (siteConfig.maintenanceUrl || DEFAULT_SITE_CONFIG.maintenanceUrl).trim();
+            try {
+                const resp = await fetch(targetUrl, { cache: 'no-store' });
+                if (resp.ok) {
+                    const htmlText = await resp.text();
+                    document.open();
+                    document.write(htmlText);
+                    document.close();
+                    return;
+                }
+            } catch (e) {}
+
+            document.body.innerHTML = `<iframe src="${escapeHtml(targetUrl)}" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;"></iframe>`;
         }
 
         function exportFullSiteConfigJson() {
@@ -3734,6 +3828,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             loadSiteState();
             applySiteSettingsToDom();
+            enforceMaintenanceModeIfNeeded();
             applyAutomaticDeviceAdaptation();
             setLanguage('fr');
             renderBottomAdDots();
