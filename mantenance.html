@@ -333,25 +333,43 @@
     </main>
 
     <script>
-        // غيّر الأرقام والأسماء هنا حسب أرقامك الفعلية
-        const PHONE_NUMBERS = [
-            {
-                number: "+213 555 12 34 56",
-                label: {
-                    ar: "الخط الرئيسي / واتساب",
-                    fr: "Ligne principale / WhatsApp",
-                    en: "Main Line / WhatsApp"
+        function getDynamicPhoneNumbers() {
+            try {
+                const rawCfg = localStorage.getItem('cybinfinitypro_config_v2');
+                if (rawCfg) {
+                    const cfg = JSON.parse(rawCfg);
+                    if (cfg && cfg.phonesDisplay) {
+                        const list = cfg.phonesDisplay.split('/').map(s => s.trim()).filter(Boolean);
+                        if (list.length) {
+                            return list.map((num, idx) => ({
+                                number: num,
+                                label: idx === 0
+                                    ? { ar: "الخط الرئيسي / واتساب", fr: "Ligne principale / WhatsApp", en: "Main Line / WhatsApp" }
+                                    : { ar: "الدعم الفني والخدمات", fr: "Support technique & Services", en: "Technical Support & Services" }
+                            }));
+                        }
+                    }
                 }
-            },
-            {
-                number: "+213 666 78 90 12",
-                label: {
-                    ar: "الدعم الفني",
-                    fr: "Support technique",
-                    en: "Technical Support"
+            } catch (e) {}
+            return [
+                {
+                    number: "+213 541 09 46 83",
+                    label: {
+                        ar: "الخط الرئيسي / واتساب",
+                        fr: "Ligne principale / WhatsApp",
+                        en: "Main Line / WhatsApp"
+                    }
+                },
+                {
+                    number: "+213 659 90 80 11",
+                    label: {
+                        ar: "الدعم الفني والخدمات",
+                        fr: "Support technique & Services",
+                        en: "Technical Support & Services"
+                    }
                 }
-            }
-        ];
+            ];
+        }
 
         const translations = {
             ar: {
@@ -409,7 +427,7 @@
             const container = document.getElementById("phoneList");
             container.innerHTML = "";
 
-            PHONE_NUMBERS.forEach((item) => {
+            getDynamicPhoneNumbers().forEach((item) => {
                 const row = document.createElement("div");
                 row.className = "phone-item";
 
@@ -506,6 +524,16 @@
         } catch (e) {}
 
         applyLanguage(initialLang);
+
+        document.addEventListener('keydown', function(event) {
+            if (event.ctrlKey && event.shiftKey && !event.altKey) {
+                const k = (event.key || '').toLowerCase();
+                if (k === 'a' || k === 'd') {
+                    event.preventDefault();
+                    window.location.href = './index.html?openAdmin=1';
+                }
+            }
+        });
     </script>
 </body>
 </html>
