@@ -604,8 +604,75 @@
         </div>
     </div>
 
+    <!-- OVERLAY وضع الصيانة التفاعلي (متعدد اللغات + أرقام الهواتف + زر فتح Admin Studio لتعطيله) -->
+    <div id="maintenanceOverlay" dir="rtl" lang="ar" class="fixed inset-0 z-[9000] hidden bg-[#090d16] text-slate-100 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
+        <div class="fixed -top-20 -end-20 w-96 h-96 rounded-full bg-indigo-500/25 blur-[110px] pointer-events-none"></div>
+        <div class="fixed -bottom-24 -start-24 w-96 h-96 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-xl w-full rounded-[28px] bg-slate-900/90 backdrop-blur-xl border border-white/10 p-6 sm:p-9 text-center shadow-2xl">
+            <!-- شريط تبديل اللغة في واجهة الصيانة -->
+            <div class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 p-1.5 rounded-full mb-6" role="group" aria-label="Language switcher">
+                <button type="button" onclick="setMaintenanceLanguage('ar')" id="maint-lang-ar" class="maint-lang-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-indigo-500 to-cyan-500 text-white cursor-pointer">العربية</button>
+                <button type="button" onclick="setMaintenanceLanguage('fr')" id="maint-lang-fr" class="maint-lang-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all text-slate-400 hover:text-white cursor-pointer">Français</button>
+                <button type="button" onclick="setMaintenanceLanguage('en')" id="maint-lang-en" class="maint-lang-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all text-slate-400 hover:text-white cursor-pointer">English</button>
+            </div>
+
+            <div class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 border border-white/15 flex items-center justify-center text-4xl shadow-lg">
+                🛠️
+            </div>
+
+            <span id="maintBadgeText" class="inline-block px-3.5 py-1 rounded-full text-xs font-extrabold text-cyan-300 bg-cyan-500/15 border border-cyan-400/30 mb-3">
+                تحديث وتحسين الخدمات
+            </span>
+
+            <h1 id="maintHeadingText" class="text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-3">
+                الموقع قيد الصيانة حالياً
+            </h1>
+
+            <p id="maintDescText" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+                نعمل حالياً على إجراء بعض التحسينات والتحديثات التقنية لنمنحك تجربة أسرع وأفضل. سنعود للعمل قريباً، نشكرك على تفهمك وصبرك.
+            </p>
+
+            <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-6">
+                <div class="w-2/3 h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 animate-pulse"></div>
+            </div>
+
+            <!-- أرقام الهواتف والتواصل المباشر ظاهرة بوضوح في واجهة الصيانة -->
+            <div class="mb-6 p-4 rounded-2xl bg-slate-950/70 border border-cyan-400/25 text-start">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span id="maintPhoneBoxTitle" class="text-xs sm:text-sm font-extrabold text-cyan-300 flex items-center gap-2">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span>أرقام الهاتف للتواصل المباشر</span>
+                    </span>
+                    <span class="text-[11px] font-bold text-slate-400" id="maintBrandLabel">Cybinfinitypro</span>
+                </div>
+                <div id="maintPhoneList" class="space-y-2.5"></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="silentBackgroundReload(true)" id="maintReloadBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>تحديث الصفحة</span>
+                </button>
+                <a id="maintWaDirectBtn" href="https://wa.me/213541094683" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span id="maintWaBtnText">تواصل واتساب</span>
+                </a>
+                <button type="button" onclick="openAdminModal()" id="maintOpenAdminBtn" title="Admin Studio (Ctrl + Shift + A)" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield text-amber-400"></i>
+                    <span id="maintAdminBtnText">Admin Studio</span>
+                </button>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span id="maintFooterText">جميع الحقوق محفوظة © 2026 Cybinfinitypro</span>
+                <span dir="ltr" class="text-slate-500">Ctrl + Shift + A</span>
+            </div>
+        </div>
+    </div>
+
     <!-- STUDIO ADMIN COMPLET (Accès discret : Ctrl + Shift + A ou Ctrl + Shift + D) -->
-    <div id="adminModal" dir="ltr" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div id="adminModal" dir="ltr" class="fixed inset-0 z-[9999] hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-6">
             <div class="px-6 py-4 bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
@@ -993,40 +1060,10 @@
 
     <script>
         // =========================================================================
-        // تحكم شامل وفوري في وضع الصيانة لجميع الزوار عبر ملف المشروع
-        // اجعلها true لتفعيل الصيانة للجميع فوراً، و false لإيقافها
+        // تحكم مرن في وضع الصيانة (غير مفعّل تلقائياً ويمكن تفعيله أو تعطيله من Admin Studio)
         // =========================================================================
-        const FORCE_MAINTENANCE_FOR_ALL = true;
+        const FORCE_MAINTENANCE_FOR_ALL = false;
         const MAINTENANCE_PAGE_URL = './mantenance.html';
-
-        (function applyImmediateGlobalMaintenanceLock() {
-            if (!FORCE_MAINTENANCE_FOR_ALL) return;
-            try {
-                if (sessionStorage.getItem('cybinfinitypro_admin_auth_v1') === '1') return;
-            } catch (e) {}
-
-            document.documentElement.innerHTML = `
-                <head>
-                    <meta charset="UTF-8">
-                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                    <title>الموقع قيد الصيانة - Cybinfinitypro</title>
-                    <style>
-                        html, body, iframe {
-                            margin: 0;
-                            padding: 0;
-                            width: 100%;
-                            height: 100%;
-                            border: 0;
-                            display: block;
-                            background: #090d16;
-                        }
-                    </style>
-                </head>
-                <body>
-                    <iframe src="${MAINTENANCE_PAGE_URL.replace(/"/g, '&quot;')}" referrerpolicy="no-referrer"></iframe>
-                </body>
-            `;
-        })();
 
         const ADMIN_PASS_CODE = 'Nouh2026';
         const STORAGE_KEY_ANNOUNCEMENTS = 'cybinfinitypro_announcements_v2';
@@ -2800,9 +2837,7 @@
                 setTimeout(() => passInput.focus(), 50);
             }
             showToast('Déconnexion effectuée avec succès.');
-            if (FORCE_MAINTENANCE_FOR_ALL || siteConfig.maintenanceMode) {
-                enforceMaintenanceModeIfNeeded();
-            }
+            enforceMaintenanceModeIfNeeded();
         }
 
         function switchAdminTab(tabName) {
@@ -2935,7 +2970,8 @@
             renderTopTicker();
             renderAdminAnnouncementsList();
             cancelEditAnnouncement();
-            showToast('Annonce enregistrée dans toutes les langues.');
+            triggerBackgroundRefresh('announcement_saved');
+            showToast('Annonce enregistrée et synchronisée.');
         }
 
         function editAnnouncement(id) {
@@ -2986,6 +3022,7 @@
             saveAllStateToStorage();
             renderTopTicker();
             renderAdminAnnouncementsList();
+            triggerBackgroundRefresh('announcement_updated');
         }
 
         function deleteAnnouncement(id) {
@@ -2993,6 +3030,7 @@
             saveAllStateToStorage();
             renderTopTicker();
             renderAdminAnnouncementsList();
+            triggerBackgroundRefresh('announcement_updated');
         }
 
         function renderAdminAnnouncementsList() {
@@ -3119,7 +3157,8 @@
             renderServices();
             renderAdminServicesList();
             cancelEditService();
-            showToast('Service et image enregistrés.');
+            triggerBackgroundRefresh('service_saved');
+            showToast('Service enregistré et synchronisé.');
         }
 
         function editServiceItem(id) {
@@ -3162,6 +3201,7 @@
             saveAllStateToStorage();
             renderServices();
             renderAdminServicesList();
+            triggerBackgroundRefresh('service_deleted');
         }
 
         function renderAdminServicesList() {
@@ -3291,10 +3331,167 @@
             el.innerHTML = rows.join('') || `<div class="p-4 text-center text-xs text-slate-500">Aucun tarif défini.</div>`;
         }
 
+        const MAINTENANCE_UI_TRANSLATIONS = {
+            ar: {
+                dir: 'rtl',
+                badge: 'تحديث وتحسين الخدمات',
+                heading: 'الموقع قيد الصيانة حالياً',
+                desc: 'نعمل حالياً على إجراء بعض التحسينات والتحديثات التقنية لنمنحك تجربة أسرع وأفضل. سنعود للعمل قريباً، نشكرك على تفهمك وصبرك.',
+                phoneBoxTitle: 'أرقام الهاتف للتواصل المباشر',
+                line1Label: 'الخط الرئيسي / واتساب',
+                line2Label: 'الدعم الفني والخدمات',
+                callLabel: 'اتصال',
+                copyLabel: 'نسخ',
+                copiedLabel: 'تم النسخ',
+                reloadBtn: 'تحديث الصفحة',
+                waBtn: 'تواصل واتساب',
+                adminBtn: 'Admin Studio',
+                footer: 'جميع الحقوق محفوظة © 2026'
+            },
+            fr: {
+                dir: 'ltr',
+                badge: 'Mise à jour et amélioration',
+                heading: 'Site actuellement en maintenance',
+                desc: 'Nous effectuons actuellement des améliorations et mises à jour techniques pour vous offrir une expérience plus rapide et plus performante. Nous serons bientôt de retour, merci pour votre patience.',
+                phoneBoxTitle: 'Numéros de téléphone pour contact direct',
+                line1Label: 'Ligne principale / WhatsApp',
+                line2Label: 'Support technique & Services',
+                callLabel: 'Appeler',
+                copyLabel: 'Copier',
+                copiedLabel: 'Copié',
+                reloadBtn: 'Actualiser la page',
+                waBtn: 'Contact WhatsApp',
+                adminBtn: 'Admin Studio',
+                footer: 'Tous droits réservés © 2026'
+            },
+            en: {
+                dir: 'ltr',
+                badge: 'System Upgrade in Progress',
+                heading: 'Site Currently Under Maintenance',
+                desc: 'We are currently performing technical updates and improvements to bring you a faster and better experience. We will be back shortly—thank you for your patience.',
+                phoneBoxTitle: 'Phone Numbers for Direct Contact',
+                line1Label: 'Main Line / WhatsApp',
+                line2Label: 'Technical Support & Services',
+                callLabel: 'Call',
+                copyLabel: 'Copy',
+                copiedLabel: 'Copied',
+                reloadBtn: 'Refresh Page',
+                waBtn: 'WhatsApp Chat',
+                adminBtn: 'Admin Studio',
+                footer: 'All rights reserved © 2026'
+            }
+        };
+
+        let maintenanceLang = 'ar';
+
+        function parseConfiguredPhoneNumbers() {
+            const raw = (siteConfig.phonesDisplay || '+213 541 09 46 83 / +213 659 90 80 11').trim();
+            const parts = raw.split('/').map(s => s.trim()).filter(Boolean);
+            if (!parts.length) {
+                return ['+213 541 09 46 83', '+213 659 90 80 11'];
+            }
+            return parts;
+        }
+
+        function renderMaintenancePhones(lang) {
+            const listEl = document.getElementById('maintPhoneList');
+            if (!listEl) return;
+            const mt = MAINTENANCE_UI_TRANSLATIONS[lang] || MAINTENANCE_UI_TRANSLATIONS.ar;
+            const phones = parseConfiguredPhoneNumbers();
+
+            listEl.innerHTML = phones.map((num, idx) => {
+                const telClean = num.replace(/[^+\d]/g, '');
+                const waClean = num.replace(/\D/g, '');
+                const labelTxt = idx === 0 ? mt.line1Label : mt.line2Label;
+                return `
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-900/90 border border-white/10">
+                        <div class="flex flex-col text-start">
+                            <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(labelTxt)}</span>
+                            <span dir="ltr" class="text-sm sm:text-base font-extrabold text-white tracking-wide">${escapeHtml(num)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <a href="tel:${escapeHtml(telClean)}" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/35 text-cyan-300 text-xs font-extrabold transition-colors">
+                                <i class="fa-solid fa-phone me-1"></i>${escapeHtml(mt.callLabel)}
+                            </a>
+                            <a href="https://wa.me/${escapeHtml(waClean)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold transition-colors">
+                                <i class="fa-brands fa-whatsapp me-1"></i>WA
+                            </a>
+                            <button type="button" onclick="copyMaintPhone(this, '${escapeHtml(num)}', '${escapeHtml(mt.copyLabel)}', '${escapeHtml(mt.copiedLabel)}')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-xs font-bold transition-colors cursor-pointer">
+                                ${escapeHtml(mt.copyLabel)}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyMaintPhone(btn, num, copyLbl, copiedLbl) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(num).catch(() => {});
+            }
+            btn.textContent = copiedLbl;
+            setTimeout(() => {
+                btn.textContent = copyLbl;
+            }, 1500);
+        }
+
+        function setMaintenanceLanguage(lang) {
+            maintenanceLang = MAINTENANCE_UI_TRANSLATIONS[lang] ? lang : 'ar';
+            const mt = MAINTENANCE_UI_TRANSLATIONS[maintenanceLang];
+            const overlay = document.getElementById('maintenanceOverlay');
+            if (overlay) {
+                overlay.setAttribute('dir', mt.dir);
+                overlay.setAttribute('lang', maintenanceLang);
+            }
+
+            const badgeEl = document.getElementById('maintBadgeText');
+            const headEl = document.getElementById('maintHeadingText');
+            const descEl = document.getElementById('maintDescText');
+            const phoneTitleEl = document.getElementById('maintPhoneBoxTitle');
+            const reloadBtnSpan = document.querySelector('#maintReloadBtn span');
+            const waBtnSpan = document.getElementById('maintWaBtnText');
+            const adminBtnSpan = document.getElementById('maintAdminBtnText');
+            const footerEl = document.getElementById('maintFooterText');
+            const brandLabelEl = document.getElementById('maintBrandLabel');
+            const waDirectEl = document.getElementById('maintWaDirectBtn');
+
+            if (badgeEl) badgeEl.textContent = mt.badge;
+            if (headEl) headEl.textContent = mt.heading;
+            if (descEl) descEl.textContent = mt.desc;
+            if (phoneTitleEl) {
+                const span = phoneTitleEl.querySelector('span');
+                if (span) span.textContent = mt.phoneBoxTitle;
+            }
+            if (reloadBtnSpan) reloadBtnSpan.textContent = mt.reloadBtn;
+            if (waBtnSpan) waBtnSpan.textContent = mt.waBtn;
+            if (adminBtnSpan) adminBtnSpan.textContent = mt.adminBtn;
+            if (brandLabelEl) brandLabelEl.textContent = siteConfig.brandName || 'Cybinfinitypro';
+            if (footerEl) footerEl.textContent = `${mt.footer} ${siteConfig.brandName || 'Cybinfinitypro'}`;
+            if (waDirectEl) {
+                const cleanWa = String(siteConfig.whatsappNumber || '213541094683').replace(/\D/g, '');
+                waDirectEl.href = `https://wa.me/${cleanWa}`;
+            }
+
+            document.querySelectorAll('.maint-lang-btn').forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-indigo-500', 'to-cyan-500', 'text-white');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`maint-lang-${maintenanceLang}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-400');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-indigo-500', 'to-cyan-500', 'text-white');
+            }
+
+            renderMaintenancePhones(maintenanceLang);
+            try {
+                localStorage.setItem('maintenance_lang', maintenanceLang);
+            } catch (e) {}
+        }
+
         function syncMaintenanceBadgeUI() {
             const cb = document.getElementById('cfgMaintenanceModeInput');
             const lbl = document.getElementById('cfgMaintenanceStatusLabel');
-            const active = !!(FORCE_MAINTENANCE_FOR_ALL || (cb ? cb.checked : siteConfig.maintenanceMode));
+            const active = !!(cb ? cb.checked : siteConfig.maintenanceMode);
             if (lbl) {
                 lbl.textContent = active ? 'ACTIVÉ (En maintenance)' : 'Désactivé';
                 lbl.className = active
@@ -3311,6 +3508,8 @@
             }
             saveAllStateToStorage();
             syncMaintenanceBadgeUI();
+            enforceMaintenanceModeIfNeeded();
+            triggerBackgroundRefresh('maintenance');
             showToast(checked ? 'Mode maintenance ACTIVÉ.' : 'Mode maintenance DÉSACTIVÉ.');
         }
 
@@ -3322,7 +3521,7 @@
             document.getElementById('cfgMapsUrlInput').value = siteConfig.mapsUrl || '';
             const maintCb = document.getElementById('cfgMaintenanceModeInput');
             const maintUrl = document.getElementById('cfgMaintenanceUrlInput');
-            if (maintCb) maintCb.checked = !!(FORCE_MAINTENANCE_FOR_ALL || siteConfig.maintenanceMode);
+            if (maintCb) maintCb.checked = !!siteConfig.maintenanceMode;
             if (maintUrl) maintUrl.value = siteConfig.maintenanceUrl || MAINTENANCE_PAGE_URL || DEFAULT_SITE_CONFIG.maintenanceUrl;
             syncMaintenanceBadgeUI();
         }
@@ -3343,46 +3542,50 @@
             saveAllStateToStorage();
             applySiteSettingsToDom();
             syncMaintenanceBadgeUI();
+            enforceMaintenanceModeIfNeeded();
+            triggerBackgroundRefresh('settings');
             const notice = document.getElementById('cfgSavedNotice');
             notice.classList.remove('hidden');
             setTimeout(() => notice.classList.add('hidden'), 3000);
-            if (FORCE_MAINTENANCE_FOR_ALL || siteConfig.maintenanceMode) {
-                enforceMaintenanceModeIfNeeded();
-            }
         }
 
-        async function enforceMaintenanceModeIfNeeded() {
+        function enforceMaintenanceModeIfNeeded() {
             const isMaintenanceActive = !!(FORCE_MAINTENANCE_FOR_ALL || siteConfig.maintenanceMode);
-            if (!isMaintenanceActive) return;
+            const overlay = document.getElementById('maintenanceOverlay');
+            const existingBanner = document.getElementById('adminMaintNoticeBanner');
+
+            if (!isMaintenanceActive) {
+                if (overlay) overlay.classList.add('hidden');
+                if (existingBanner) existingBanner.remove();
+                document.body.style.overflow = '';
+                return;
+            }
+
             const isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEY_ADMIN_AUTH) === '1';
             if (isAdminLoggedIn) {
-                if (!document.getElementById('adminMaintNoticeBanner')) {
+                if (overlay) overlay.classList.add('hidden');
+                document.body.style.overflow = '';
+                if (!existingBanner) {
                     const banner = document.createElement('div');
                     banner.id = 'adminMaintNoticeBanner';
                     banner.className = 'fixed bottom-5 start-5 z-[55] px-4 py-3 rounded-2xl bg-amber-600 text-white shadow-2xl flex items-center gap-3 text-xs font-extrabold';
-                    banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Mode Maintenance ACTIF pour les visiteurs</span><button type="button" onclick="openAdminModal(); switchAdminTab('settings');" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 cursor-pointer">Gérer</button>`;
+                    banner.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Mode Maintenance ACTIF pour les visiteurs</span><button type="button" onclick="openAdminModal(); switchAdminTab('settings');" class="px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 cursor-pointer">Désactiver</button>`;
                     document.body.appendChild(banner);
                 }
                 return;
             }
 
-            const targetUrl = (siteConfig.maintenanceUrl || MAINTENANCE_PAGE_URL || DEFAULT_SITE_CONFIG.maintenanceUrl).trim();
-            try {
-                const resp = await fetch(targetUrl, { cache: 'no-store' });
-                if (resp.ok) {
-                    const htmlText = await resp.text();
-                    document.open();
-                    document.write(htmlText);
-                    document.close();
-                    return;
-                }
-            } catch (e) {}
-
-            document.body.innerHTML = `<iframe src="${escapeHtml(targetUrl)}" style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:99999;"></iframe>`;
+            if (existingBanner) existingBanner.remove();
+            if (overlay) {
+                setMaintenanceLanguage(maintenanceLang || currentLang || 'ar');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
         }
 
         function exportFullSiteConfigJson() {
             const payload = {
+                updatedAt: Date.now(),
                 announcements,
                 services: SERVICES_DATA,
                 pricing: DEVIS_PRICING,
@@ -3862,13 +4065,130 @@
 
         window.addEventListener('resize', applyAutomaticDeviceAdaptation);
         window.addEventListener('orientationchange', applyAutomaticDeviceAdaptation);
-        document.addEventListener('DOMContentLoaded', () => {
+        // =========================================================================
+        // نظام التحديث والمزامنة في الخلفية (Background Refresh & Live Sync)
+        // =========================================================================
+        const SYNC_CHANNEL_NAME = 'cybinfinitypro_live_sync_v1';
+        let syncChannel = null;
+        try {
+            if ('BroadcastChannel' in window) {
+                syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+                syncChannel.onmessage = function(ev) {
+                    if (ev && ev.data && ev.data.type === 'SYNC_UPDATE') {
+                        silentBackgroundReload(false);
+                    }
+                };
+            }
+        } catch (e) {}
+
+        function triggerBackgroundRefresh(reason = 'update') {
+            const stamp = String(Date.now());
+            try {
+                localStorage.setItem('cybinfinitypro_last_sync_ts', stamp);
+            } catch (e) {}
+            if (syncChannel) {
+                try {
+                    syncChannel.postMessage({ type: 'SYNC_UPDATE', reason, ts: stamp });
+                } catch (e) {}
+            }
+            setTimeout(() => {
+                silentBackgroundReload(false);
+            }, 120);
+        }
+
+        async function fetchRemoteConfigIfAvailable() {
+            try {
+                const resp = await fetch('./cybinfinitypro-site-config.json?t=' + Date.now(), { cache: 'no-store' });
+                if (!resp.ok) return false;
+                const parsed = await resp.json();
+                if (!parsed || typeof parsed !== 'object') return false;
+
+                const localTs = Number(localStorage.getItem('cybinfinitypro_last_sync_ts') || '0');
+                const remoteTs = Number(parsed.updatedAt || '0');
+                if (remoteTs > localTs) {
+                    if (Array.isArray(parsed.announcements)) announcements = parsed.announcements;
+                    if (Array.isArray(parsed.services)) SERVICES_DATA = parsed.services;
+                    if (parsed.pricing && typeof parsed.pricing === 'object') DEVIS_PRICING = parsed.pricing;
+                    if (parsed.config && typeof parsed.config === 'object') siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed.config };
+                    saveAllStateToStorage();
+                    localStorage.setItem('cybinfinitypro_last_sync_ts', String(remoteTs));
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        async function silentBackgroundReload(notifyUser = false) {
+            const prevAnnJson = JSON.stringify(announcements);
+            const prevSrvJson = JSON.stringify(SERVICES_DATA);
+            const prevCfgJson = JSON.stringify(siteConfig);
+
             loadSiteState();
+            await fetchRemoteConfigIfAvailable();
+
+            const changed = (
+                JSON.stringify(announcements) !== prevAnnJson ||
+                JSON.stringify(SERVICES_DATA) !== prevSrvJson ||
+                JSON.stringify(siteConfig) !== prevCfgJson
+            );
+
+            applySiteSettingsToDom();
+            renderTopTicker();
+            renderServices();
+            updateDevisOptions();
+            enforceMaintenanceModeIfNeeded();
+
+            if (notifyUser) {
+                showToast(currentLang === 'ar' ? 'تم تحديث بيانات الموقع' : 'Site actualisé');
+            }
+            return changed;
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (!e.key) return;
+            if (
+                e.key === STORAGE_KEY_ANNOUNCEMENTS ||
+                e.key === STORAGE_KEY_SERVICES ||
+                e.key === STORAGE_KEY_PRICING ||
+                e.key === STORAGE_KEY_CONFIG ||
+                e.key === 'cybinfinitypro_last_sync_ts'
+            ) {
+                silentBackgroundReload(false);
+            }
+        });
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                silentBackgroundReload(false);
+            }
+        });
+
+        setInterval(() => {
+            silentBackgroundReload(false);
+        }, 5000);
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const savedMaintLang = localStorage.getItem('maintenance_lang');
+                if (savedMaintLang && MAINTENANCE_UI_TRANSLATIONS[savedMaintLang]) {
+                    maintenanceLang = savedMaintLang;
+                }
+            } catch (e) {}
+
+            loadSiteState();
+            await fetchRemoteConfigIfAvailable();
             applySiteSettingsToDom();
             enforceMaintenanceModeIfNeeded();
             applyAutomaticDeviceAdaptation();
             setLanguage('fr');
             renderBottomAdDots();
+
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('openAdmin') === '1') {
+                    openAdminModal();
+                }
+            } catch (e) {}
         });
     </script>
 </body>
