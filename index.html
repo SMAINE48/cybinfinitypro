@@ -1058,6 +1058,189 @@
     </div>
 
     <script>
+// =========================================================================
+// ربط Appwrite TablesDB للمزامنة المباشرة مع زوار Render (دون تعديل GitHub)
+// =========================================================================
+const APPWRITE_CONFIG = {
+    enabled: true,
+    endpoint: 'https://fra.cloud.appwrite.io/v1',
+    projectId: '6b1849eb0034f8979ea3',
+    databaseId: '6b184b1e002925a8d5ce',
+    tableId: '6b184b65002f39d82c1a',
+    preferredRowId: 'main_config',
+    existingRowId: '6b184f7a0027943c2131'
+};
+
+const STORAGE_KEY_APPWRITE_ROW_ID = 'cybinfinitypro_appwrite_row_id_v1';
+
+function buildFullSitePayload() {
+    const safeAnnouncements = Array.isArray(announcements) && announcements.length
+        ? announcements
+        : DEFAULT_ANNOUNCEMENTS;
+    const safeServices = Array.isArray(SERVICES_DATA) && SERVICES_DATA.length
+        ? SERVICES_DATA
+        : INITIAL_SERVICES_DATA;
+    const safePricing = (DEVIS_PRICING && typeof DEVIS_PRICING === 'object' && Object.keys(DEVIS_PRICING).length)
+        ? DEVIS_PRICING
+        : INITIAL_DEVIS_PRICING;
+
+    return {
+        updatedAt: Date.now(),
+        announcements: safeAnnouncements,
+        services: safeServices,
+        pricing: safePricing,
+        config: { ...DEFAULT_SITE_CONFIG, ...(siteConfig || {}) }
+    };
+}
+
+function getAppwriteHeaders() {
+    return {
+        'Content-Type': 'application/json',
+        'X-Appwrite-Project': APPWRITE_CONFIG.projectId
+    };
+}
+
+function getAppwriteRowsBaseUrl() {
+    return `${APPWRITE_CONFIG.endpoint}/tablesdb/${APPWRITE_CONFIG.databaseId}/tables/${APPWRITE_CONFIG.tableId}/rows`;
+}
+
+async function resolveTargetAppwriteRowId() {
+    try {
+        const cached = localStorage.getItem(STORAGE_KEY_APPWRITE_ROW_ID);
+        if (cached) return cached;
+    } catch (e) {}
+
+    const baseUrl = getAppwriteRowsBaseUrl();
+    const headers = getAppwriteHeaders();
+
+    try {
+        const resMain = await fetch(`${baseUrl}/${APPWRITE_CONFIG.preferredRowId}`, {
+            method: 'GET',
+            cache: 'no-store',
+            headers
+        });
+        if (resMain.ok) {
+            localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, APPWRITE_CONFIG.preferredRowId);
+            return APPWRITE_CONFIG.preferredRowId;
+        }
+    } catch (e) {}
+
+    try {
+        const resList = await fetch(`${baseUrl}?_=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store',
+            headers
+        });
+        if (resList.ok) {
+            const data = await resList.json();
+            const rows = Array.isArray(data?.rows) ? data.rows : (Array.isArray(data?.documents) ? data.documents : []);
+            if (rows.length > 0 && rows[0].$id) {
+                localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, rows[0].$id);
+                return rows[0].$id;
+            }
+        }
+    } catch (e) {}
+
+    return APPWRITE_CONFIG.existingRowId || APPWRITE_CONFIG.preferredRowId;
+}
+
+async function pushConfigToAppwrite() {
+    if (!APPWRITE_CONFIG.enabled || !APPWRITE_CONFIG.projectId) return false;
+
+    const payload = buildFullSitePayload();
+    const serialized = JSON.stringify(payload);
+    const baseUrl = getAppwriteRowsBaseUrl();
+    const headers = getAppwriteHeaders();
+    const rowId = await resolveTargetAppwriteRowId();
+
+    try {
+        const patchBody = JSON.stringify({
+            data: {
+                payload_json: serialized
+            }
+        });
+
+        let res = await fetch(`${baseUrl}/${rowId}`, {
+            method: 'PATCH',
+            headers,
+            body: patchBody
+        });
+
+        if (res.status === 404 || res.status === 405) {
+            res = await fetch(`${baseUrl}/${rowId}`, {
+                method: 'PUT',
+                headers,
+                body: patchBody
+            });
+        }
+
+        if (res.status === 404) {
+            res = await fetch(baseUrl, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    rowId: APPWRITE_CONFIG.preferredRowId,
+                    data: {
+                        payload_json: serialized
+                    }
+                })
+            });
+            if (res.ok) {
+                localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, APPWRITE_CONFIG.preferredRowId);
+            }
+        }
+
+        if (res.ok) {
+            localStorage.setItem('cybinfinitypro_last_remote_ts', String(payload.updatedAt));
+            return true;
+        }
+    } catch (e) {}
+
+    return false;
+}
+
+async function fetchConfigFromAppwrite() {
+    if (!APPWRITE_CONFIG.enabled || !APPWRITE_CONFIG.projectId) return null;
+
+    const baseUrl = getAppwriteRowsBaseUrl();
+    const headers = getAppwriteHeaders();
+    const rowId = await resolveTargetAppwriteRowId();
+
+    try {
+        let res = await fetch(`${baseUrl}/${rowId}?_=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store',
+            headers
+        });
+
+        if (!res.ok) {
+            const listRes = await fetch(`${baseUrl}?_=${Date.now()}`, {
+                method: 'GET',
+                cache: 'no-store',
+                headers
+            });
+            if (!listRes.ok) return null;
+            const listData = await listRes.json();
+            const rows = Array.isArray(listData?.rows) ? listData.rows : (Array.isArray(listData?.documents) ? listData.documents : []);
+            if (!rows.length) return null;
+            const firstRow = rows[0];
+            if (firstRow.$id) {
+                localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, firstRow.$id);
+            }
+            const rawPayload = firstRow.payload_json || firstRow.data?.payload_json;
+            if (!rawPayload) return null;
+            return typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
+        }
+
+        const doc = await res.json();
+        const rawPayload = doc?.payload_json || doc?.data?.payload_json;
+        if (!rawPayload) return null;
+        return typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
+    } catch (e) {
+        return null;
+    }
+}
+
         // =========================================================================
         // إعدادات الصيانة والمزامنة التلقائية
         // =========================================================================
@@ -1891,6 +2074,7 @@
                     localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(nowTs));
                     const sig = computeStateSignature({ announcements, services: SERVICES_DATA, pricing: DEVIS_PRICING, config: siteConfig });
                     localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, sig);
+                    pushConfigToAppwrite().catch(() => {});
                 }
             } catch (e) {
                 showToast('Stockage local plein : utilisez un lien d\'image ou une image plus légère.');
@@ -3446,9 +3630,9 @@
 
         function applyParsedConfigObject(parsed) {
             if (!parsed || typeof parsed !== 'object') return false;
-            if (Array.isArray(parsed.announcements)) announcements = parsed.announcements;
-            if (Array.isArray(parsed.services)) SERVICES_DATA = parsed.services;
-            if (parsed.pricing && typeof parsed.pricing === 'object') DEVIS_PRICING = parsed.pricing;
+            if (Array.isArray(parsed.announcements) && parsed.announcements.length > 0) announcements = parsed.announcements;
+            if (Array.isArray(parsed.services) && parsed.services.length > 0) SERVICES_DATA = parsed.services;
+            if (parsed.pricing && typeof parsed.pricing === 'object' && Object.keys(parsed.pricing).length > 0) DEVIS_PRICING = parsed.pricing;
             if (parsed.config && typeof parsed.config === 'object') {
                 siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed.config };
             }
@@ -3480,11 +3664,13 @@
         async function checkRemoteConfigAndAutoSync(isInitialLoad = false) {
             if (window.location.protocol === 'file:') return false;
             try {
-                const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}`;
-                const resp = await fetch(cacheBuster, { cache: 'no-store' });
-                if (!resp.ok) return false;
-
-                const parsed = await resp.json();
+                let parsed = await fetchConfigFromAppwrite();
+                if (!parsed || typeof parsed !== 'object') {
+                    const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}`;
+                    const resp = await fetch(cacheBuster, { cache: 'no-store' });
+                    if (!resp.ok) return false;
+                    parsed = await resp.json();
+                }
                 if (!parsed || typeof parsed !== 'object') return false;
 
                 const remoteTs = Number(parsed.updatedAt || 0);
@@ -3547,7 +3733,7 @@
             if (document.visibilityState === 'visible') {
                 checkRemoteConfigAndAutoSync(false);
             }
-        }, 30000);
+        }, 10000);
 
         document.addEventListener('DOMContentLoaded', async () => {
             try {
