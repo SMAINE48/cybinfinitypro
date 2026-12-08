@@ -1058,8 +1058,9 @@
     </div>
 
     <script>
+
 // =========================================================================
-// ربط Appwrite TablesDB للمزامنة المباشرة مع زوار Render (دون تعديل GitHub)
+// ربط Appwrite TablesDB المحسّن مع إشعارات واضحة وفحص الحجم والأخطاء
 // =========================================================================
 const APPWRITE_CONFIG = {
     enabled: true,
@@ -1114,18 +1115,6 @@ async function resolveTargetAppwriteRowId() {
     const headers = getAppwriteHeaders();
 
     try {
-        const resMain = await fetch(`${baseUrl}/${APPWRITE_CONFIG.preferredRowId}`, {
-            method: 'GET',
-            cache: 'no-store',
-            headers
-        });
-        if (resMain.ok) {
-            localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, APPWRITE_CONFIG.preferredRowId);
-            return APPWRITE_CONFIG.preferredRowId;
-        }
-    } catch (e) {}
-
-    try {
         const resList = await fetch(`${baseUrl}?_=${Date.now()}`, {
             method: 'GET',
             cache: 'no-store',
@@ -1139,42 +1128,52 @@ async function resolveTargetAppwriteRowId() {
                 return rows[0].$id;
             }
         }
-    } catch (e) {}
+    } catch (e) {
+        console.warn('Appwrite list rows failed:', e);
+    }
 
     return APPWRITE_CONFIG.existingRowId || APPWRITE_CONFIG.preferredRowId;
 }
 
-async function pushConfigToAppwrite() {
+async function pushConfigToAppwrite(showFeedback = false) {
     if (!APPWRITE_CONFIG.enabled || !APPWRITE_CONFIG.projectId) return false;
 
     const payload = buildFullSitePayload();
     const serialized = JSON.stringify(payload);
+    const byteSize = new Blob([serialized]).size;
+
+    if (byteSize > 250000) {
+        console.warn('Payload size is large:', byteSize, 'bytes');
+        if (showFeedback) {
+            showToast('حجم البيانات كبير (غالباً بسبب صورة مرفوعة). استخدم رابط صورة URL أو زد حجم عمود payload_json في Appwrite.');
+        }
+    }
+
     const baseUrl = getAppwriteRowsBaseUrl();
     const headers = getAppwriteHeaders();
     const rowId = await resolveTargetAppwriteRowId();
+    const bodyData = JSON.stringify({
+        data: {
+            payload_json: serialized
+        }
+    });
 
     try {
-        const patchBody = JSON.stringify({
-            data: {
-                payload_json: serialized
-            }
-        });
-
         let res = await fetch(`${baseUrl}/${rowId}`, {
             method: 'PATCH',
             headers,
-            body: patchBody
+            body: bodyData
         });
 
-        if (res.status === 404 || res.status === 405) {
+        if (!res.ok && (res.status === 404 || res.status === 405)) {
             res = await fetch(`${baseUrl}/${rowId}`, {
                 method: 'PUT',
                 headers,
-                body: patchBody
+                body: bodyData
             });
         }
 
-        if (res.status === 404) {
+        if (!res.ok && res.status === 404) {
             res = await fetch(baseUrl, {
                 method: 'POST',
                 headers,
@@ -1186,15 +1185,31 @@ async function pushConfigToAppwrite() {
                 })
             });
             if (res.ok) {
-                localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, APPWRITE_CONFIG.preferredRowId);
+                const created = await res.json().catch(() => ({}));
+                const newId = created?.$id || APPWRITE_CONFIG.preferredRowId;
+                localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, newId);
             }
         }
 
         if (res.ok) {
             localStorage.setItem('cybinfinitypro_last_remote_ts', String(payload.updatedAt));
+            if (showFeedback) {
+                showToast('تمت مزامنة البيانات مع Appwrite بنجاح.');
+            }
             return true;
+        } else {
+            const errText = await res.text().catch(() => '');
+            console.error('Appwrite sync error:', res.status, errText);
+            if (showFeedback) {
+                showToast(`فشل إرسال البيانات إلى Appwrite (${res.status}). تحقق من حجم العمود أو CORS.`);
+            }
         }
-    } catch (e) {}
+    } catch (e) {
+        console.error('Appwrite network error:', e);
+        if (showFeedback) {
+            showToast('تعذر الاتصال بـ Appwrite. تحقق من الإنترنت أو إعدادات المشروع.');
+        }
+    }
 
     return false;
 }
@@ -1227,16 +1242,17 @@ async function fetchConfigFromAppwrite() {
             if (firstRow.$id) {
                 localStorage.setItem(STORAGE_KEY_APPWRITE_ROW_ID, firstRow.$id);
             }
-            const rawPayload = firstRow.payload_json || firstRow.data?.payload_json;
+            const rawPayload = firstRow.payload_json ?? firstRow.data?.payload_json;
             if (!rawPayload) return null;
             return typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
         }
 
         const doc = await res.json();
-        const rawPayload = doc?.payload_json || doc?.data?.payload_json;
+        const rawPayload = doc?.payload_json ?? doc?.data?.payload_json;
         if (!rawPayload) return null;
         return typeof rawPayload === 'string' ? JSON.parse(rawPayload) : rawPayload;
     } catch (e) {
+        console.warn('Appwrite fetch error:', e);
         return null;
     }
 }
