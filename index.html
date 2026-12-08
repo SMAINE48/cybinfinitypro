@@ -113,9 +113,96 @@
         .bottom-photos-wrapper:hover .bottom-photos-track {
             animation-play-state: paused;
         }
+    
+        /* معاينة الأجهزة: حاسوب، لوح إلكتروني، هاتف */
+        body.preview-mode-active {
+            background-color: #0f172a !important;
+        }
+        #deviceViewportStage {
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            margin: 0 auto;
+        }
+        body.device-desktop #deviceViewportStage {
+            max-width: 100%;
+        }
+        body.device-tablet #deviceViewportStage {
+            max-width: 820px;
+            margin-top: 12px;
+            margin-bottom: 24px;
+            border: 10px solid #1e293b;
+            border-radius: 28px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.65);
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+        body.device-tablet.dark #deviceViewportStage {
+            background: #020617;
+            border-color: #334155;
+        }
+        body.device-phone #deviceViewportStage {
+            max-width: 412px;
+            margin-top: 12px;
+            margin-bottom: 24px;
+            border: 12px solid #1e293b;
+            border-radius: 38px;
+            box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.75);
+            overflow-x: hidden;
+            background: #f8fafc;
+        }
+        body.device-phone.dark #deviceViewportStage {
+            background: #020617;
+            border-color: #334155;
+        }
+        body.device-tablet header,
+        body.device-phone header {
+            max-width: inherit;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        /* كابلة تحريك الإعلانات */
+        input[type="range"].ad-scrubber {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+            cursor: pointer;
+        }
+        input[type="range"].ad-scrubber::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #22d3ee;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+            cursor: grab;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].ad-scrubber::-webkit-slider-thumb:hover {
+            transform: scale(1.18);
+        }
+        input[type="range"].ad-scrubber::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #22d3ee;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+            cursor: grab;
+        }
+        .ticker-wrapper.manual-scrub .ticker-track {
+            animation-play-state: paused !important;
+        }
+
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <div id="deviceViewportStage" class="min-h-screen flex flex-col w-full transition-all duration-300">
 
     <!-- Toast Notification -->
     <div id="toastBanner" class="fixed bottom-5 end-5 z-[60] hidden max-w-sm px-4 py-3 rounded-2xl bg-slate-900 text-white border border-cyan-400/30 shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold">
@@ -135,14 +222,49 @@
                     </span>
                 </div>
 
-                <div class="ticker-wrapper flex-1 overflow-hidden relative min-h-[4.25rem] flex items-center">
-                    <div id="tickerContent" class="ticker-track items-center gap-4 text-xs sm:text-sm font-semibold"></div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+                    <div id="tickerWrapperBox" class="ticker-wrapper w-full overflow-hidden relative min-h-[3.5rem] flex items-center">
+                        <div id="tickerContent" class="ticker-track items-center gap-4 text-xs sm:text-sm font-semibold"></div>
+                    </div>
+                    <!-- كابلة التحريك للوصول المباشر إلى الإشهار المطلوب -->
+                    <div onclick="event.stopPropagation();" class="flex items-center gap-2.5 px-1">
+                        <button type="button" onclick="resumeAutoTicker()" title="تشغيل / إيقاف الحركة التلقائية" class="text-[11px] px-2 py-0.5 rounded-md bg-cyan-500/20 hover:bg-cyan-500/35 text-cyan-200 font-bold shrink-0 cursor-pointer flex items-center gap-1">
+                            <i id="tickerPlayPauseIcon" class="fa-solid fa-pause"></i>
+                            <span id="adPositionBadge">1 / 1</span>
+                        </button>
+                        <input type="range" id="adScrubberSlider" min="0" max="1000" value="0" oninput="scrubAnnouncements(this.value)" aria-label="كابلة تحريك الإشهارات" class="ad-scrubber flex-1">
+                        <div id="adQuickJumpPills" class="hidden md:flex items-center gap-1 shrink-0"></div>
+                    </div>
                 </div>
 
                 <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-cyan-200 text-xs font-bold shrink-0">
                     <i class="fa-solid fa-arrow-down"></i>
                     <span data-i18n="jumpToBottomBar">شريط الإعلانات</span>
                 </span>
+            </div>
+        </div>
+
+        <!-- شريط اختيار نافذة العرض: حاسوب، لوح إلكتروني، هاتف -->
+        <div class="bg-slate-900/95 dark:bg-slate-950/95 text-slate-200 border-b border-slate-800 px-3 sm:px-6 lg:px-8 py-1.5">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+                <div class="flex items-center gap-2 font-bold text-cyan-300">
+                    <i class="fa-solid fa-desktop"></i>
+                    <span id="devicePreviewLabel">نافذة العرض: حاسوب</span>
+                </div>
+                <div class="flex items-center gap-1.5 bg-slate-800/90 p-1 rounded-xl border border-slate-700">
+                    <button type="button" onclick="setDeviceViewport('desktop')" id="devBtn-desktop" class="device-btn px-2.5 py-1 rounded-lg font-extrabold flex items-center gap-1.5 bg-brand-600 text-white shadow-xs transition-all cursor-pointer">
+                        <i class="fa-solid fa-desktop"></i>
+                        <span>حاسوب</span>
+                    </button>
+                    <button type="button" onclick="setDeviceViewport('tablet')" id="devBtn-tablet" class="device-btn px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700/70 transition-all cursor-pointer">
+                        <i class="fa-solid fa-tablet-screen-button"></i>
+                        <span>لوح إلكتروني</span>
+                    </button>
+                    <button type="button" onclick="setDeviceViewport('phone')" id="devBtn-phone" class="device-btn px-2.5 py-1 rounded-lg font-bold flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700/70 transition-all cursor-pointer">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                        <span>هاتف</span>
+                    </button>
+                </div>
             </div>
         </div>
 
@@ -244,7 +366,7 @@
     </header>
 
     <!-- مساحة تعويضية لارتفاع الـ Navbar الثابت وشريط الإعلانات -->
-    <div id="top" class="h-52 sm:h-52"></div>
+    <div id="top" class="h-60 sm:h-60"></div>
 
     <!-- HERO SECTION -->
     <section class="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
@@ -478,6 +600,7 @@
             </div>
         </div>
     </footer>
+    </div> <!-- /#deviceViewportStage -->
 
     <!-- DEVIS EXPRESS MODAL -->
     <div id="devisModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -3567,6 +3690,150 @@
             applySiteSettingsToDom();
             setLanguage('fr');
         });
+
+        let currentDeviceViewport = 'desktop';
+        let isManualScrubbing = false;
+        let scrubberRafId = null;
+        const TICKER_DURATION_MS = 34000;
+
+        function setDeviceViewport(mode) {
+            currentDeviceViewport = mode;
+            document.body.classList.remove('device-desktop', 'device-tablet', 'device-phone', 'preview-mode-active');
+            document.body.classList.add('device-' + mode);
+            if (mode !== 'desktop') {
+                document.body.classList.add('preview-mode-active');
+            }
+
+            const labels = {
+                desktop: 'نافذة العرض: حاسوب',
+                tablet: 'نافذة العرض: لوح إلكتروني',
+                phone: 'نافذة العرض: هاتف'
+            };
+            const lblEl = document.getElementById('devicePreviewLabel');
+            if (lblEl) lblEl.textContent = labels[mode] || labels.desktop;
+
+            document.querySelectorAll('.device-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white', 'shadow-xs', 'font-extrabold');
+                btn.classList.add('text-slate-300', 'font-bold');
+            });
+            const activeBtn = document.getElementById('devBtn-' + mode);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-300', 'font-bold');
+                activeBtn.classList.add('bg-brand-600', 'text-white', 'shadow-xs', 'font-extrabold');
+            }
+        }
+
+        function updateAdQuickJumpPills(activeCount) {
+            const pillsEl = document.getElementById('adQuickJumpPills');
+            if (!pillsEl) return;
+            if (!activeCount || activeCount <= 1) {
+                pillsEl.innerHTML = '';
+                return;
+            }
+            let html = '';
+            for (let i = 0; i < activeCount; i++) {
+                html += `<button type="button" onclick="jumpToAdIndex(${i}, ${activeCount})" title="إشهار ${i + 1}" class="w-5 h-5 rounded-full bg-white/15 hover:bg-cyan-400 hover:text-slate-950 text-[10px] font-extrabold text-cyan-200 flex items-center justify-center transition-colors cursor-pointer">${i + 1}</button>`;
+            }
+            pillsEl.innerHTML = html;
+        }
+
+        function jumpToAdIndex(index, total) {
+            const slider = document.getElementById('adScrubberSlider');
+            if (!slider || total <= 1) return;
+            const ratio = index / total;
+            slider.value = Math.round(ratio * 1000);
+            scrubAnnouncements(slider.value);
+        }
+
+        function scrubAnnouncements(rawVal) {
+            const wrapper = document.getElementById('tickerWrapperBox');
+            const track = document.getElementById('tickerContent');
+            const icon = document.getElementById('tickerPlayPauseIcon');
+            const badge = document.getElementById('adPositionBadge');
+            if (!wrapper || !track) return;
+
+            isManualScrubbing = true;
+            wrapper.classList.add('manual-scrub');
+            if (icon) {
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+            }
+
+            const pct = Math.max(0, Math.min(1, (parseFloat(rawVal) || 0) / 1000));
+            const halfWidth = track.scrollWidth / 2;
+            const dirSign = document.documentElement.dir === 'rtl' ? 1 : -1;
+
+            const delaySeconds = -(pct * (TICKER_DURATION_MS / 1000));
+            track.style.animationDelay = `${delaySeconds}s`;
+            if (halfWidth > 0) {
+                track.style.transform = `translate3d(${dirSign * pct * halfWidth}px, 0, 0)`;
+            }
+
+            const activeItems = announcements.filter(a => a.active && resolveLocalizedField(a.text, currentLang).trim());
+            const total = Math.max(1, activeItems.length);
+            const currentIndex = Math.min(total, Math.floor(pct * total) + 1);
+            if (badge) badge.textContent = `${currentIndex} / ${total}`;
+        }
+
+        function resumeAutoTicker() {
+            const wrapper = document.getElementById('tickerWrapperBox');
+            const track = document.getElementById('tickerContent');
+            const icon = document.getElementById('tickerPlayPauseIcon');
+            if (!wrapper || !track) return;
+
+            if (isManualScrubbing) {
+                isManualScrubbing = false;
+                wrapper.classList.remove('manual-scrub');
+                const slider = document.getElementById('adScrubberSlider');
+                const pct = slider ? ((parseFloat(slider.value) || 0) / 1000) : 0;
+                track.style.transform = '';
+                track.style.animationDelay = `${-(pct * (TICKER_DURATION_MS / 1000))}s`;
+                if (icon) {
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                }
+            } else {
+                const isPaused = track.style.animationPlayState === 'paused';
+                track.style.animationPlayState = isPaused ? 'running' : 'paused';
+                if (icon) {
+                    icon.classList.toggle('fa-pause', isPaused);
+                    icon.classList.toggle('fa-play', !isPaused);
+                }
+            }
+        }
+
+        function syncScrubberWithAutoTicker() {
+            const slider = document.getElementById('adScrubberSlider');
+            const badge = document.getElementById('adPositionBadge');
+            const track = document.getElementById('tickerContent');
+            if (!isManualScrubbing && slider && track && track.style.animationPlayState !== 'paused') {
+                const now = performance.now();
+                const progress = ((now % TICKER_DURATION_MS) / TICKER_DURATION_MS);
+                slider.value = Math.round(progress * 1000);
+                const activeItems = announcements.filter(a => a.active && resolveLocalizedField(a.text, currentLang).trim());
+                const total = Math.max(1, activeItems.length);
+                const currentIndex = Math.min(total, Math.floor(progress * total) + 1);
+                if (badge) badge.textContent = `${currentIndex} / ${total}`;
+            }
+            scrubberRafId = requestAnimationFrame(syncScrubberWithAutoTicker);
+        }
+
+        const __origRenderTopTicker = renderTopTicker;
+        renderTopTicker = function() {
+            __origRenderTopTicker();
+            const activeItems = announcements.filter(a => a.active && resolveLocalizedField(a.text, currentLang).trim());
+            updateAdQuickJumpPills(activeItems.length);
+            const badge = document.getElementById('adPositionBadge');
+            if (badge) badge.textContent = `1 / ${Math.max(1, activeItems.length)}`;
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setDeviceViewport('desktop');
+            if (!scrubberRafId) {
+                scrubberRafId = requestAnimationFrame(syncScrubberWithAutoTicker);
+            }
+        });
+
     </script>
 </body>
 </html>
