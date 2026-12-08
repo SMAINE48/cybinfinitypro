@@ -821,6 +821,7 @@
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Importer une image (PC / Mobile)</label>
                                 <input type="file" id="annImageFileInput" accept="image/*" onchange="handleAnnouncementFileUpload(event)"
                                        class="w-full text-xs text-slate-600 dark:text-slate-300 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer">
+                                <p id="annImageSizeLabel" class="mt-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">الحد الأقصى: 200 Ko</p>
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Lien au clic (optionnel)</label>
@@ -910,6 +911,7 @@
                                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Importer Image Service (PC / Mobile)</label>
                                 <input type="file" id="srvImageFileInput" accept="image/*" onchange="handleServiceFileUpload(event)"
                                        class="w-full text-xs text-slate-600 dark:text-slate-300 file:me-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
+                                <p id="srvImageSizeLabel" class="mt-1 text-[11px] font-bold text-slate-500 dark:text-slate-400">الحد الأقصى: 200 Ko</p>
                             </div>
                         </div>
 
@@ -2464,19 +2466,62 @@ async function fetchConfigFromAppwrite() {
             uploadedTempImageData = '';
             document.getElementById('annImageUrlInput').value = '';
             document.getElementById('annImageFileInput').value = '';
+            const sEl = document.getElementById('annImageSizeLabel');
+            if (sEl) sEl.textContent = `الحد الأقصى: ${MAX_IMAGE_KB} Ko`;
             updateLiveAnnouncementPreview();
         }
 
-        function handleAnnouncementFileUpload(event) {
-            const file = event.target.files && event.target.files[0];
+        const MAX_IMAGE_KB = 200; // الحد الأقصى بالكيلوبايت (Ko)
+
+        function formatFileSizeKoMo(bytes) {
+            const ko = bytes / 1024;
+            if (ko >= 1024) {
+                return `${ko.toFixed(1)} Ko (${(ko / 1024).toFixed(2)} Mo)`;
+            }
+            return `${ko.toFixed(1)} Ko`;
+        }
+
+        function validateAndReadImageFile(file, onValidDataUrl, onResetInput) {
             if (!file) return;
+            const sizeText = formatFileSizeKoMo(file.size);
+            const sizeKo = file.size / 1024;
+
+            if (sizeKo > MAX_IMAGE_KB) {
+                showToast(`حجم الصورة (${sizeText}) يتجاوز الحد المسموح (${MAX_IMAGE_KB} Ko).`);
+                if (onResetInput) onResetInput();
+                return;
+            }
+
             const reader = new FileReader();
             reader.onload = function(e) {
-                uploadedTempImageData = e.target.result || '';
-                document.getElementById('annImageUrlInput').value = '';
-                updateLiveAnnouncementPreview();
+                onValidDataUrl(e.target.result || '', sizeText);
+            };
+            reader.onerror = function() {
+                showToast('تعذر قراءة ملف الصورة.');
+                if (onResetInput) onResetInput();
             };
             reader.readAsDataURL(file);
+        }
+
+        function handleAnnouncementFileUpload(event) {
+            const inputEl = event.target;
+            const file = inputEl.files && inputEl.files[0];
+            const sizeEl = document.getElementById('annImageSizeLabel');
+            validateAndReadImageFile(
+                file,
+                (dataUrl, sizeText) => {
+                    uploadedTempImageData = dataUrl;
+                    document.getElementById('annImageUrlInput').value = '';
+                    if (sizeEl) sizeEl.textContent = `حجم الصورة: ${sizeText} (الحد: ${MAX_IMAGE_KB} Ko)`;
+                    updateLiveAnnouncementPreview();
+                },
+                () => {
+                    inputEl.value = '';
+                    uploadedTempImageData = '';
+                    if (sizeEl) sizeEl.textContent = `الحد الأقصى: ${MAX_IMAGE_KB} Ko`;
+                    updateLiveAnnouncementPreview();
+                }
+            );
         }
 
         function previewAnnouncementImage() {
@@ -2643,15 +2688,24 @@ async function fetchConfigFromAppwrite() {
         }
 
         function handleServiceFileUpload(event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                uploadedServiceImageData = e.target.result || '';
-                document.getElementById('srvImageUrlInput').value = '';
-                updateLiveServicePreview();
-            };
-            reader.readAsDataURL(file);
+            const inputEl = event.target;
+            const file = inputEl.files && inputEl.files[0];
+            const sizeEl = document.getElementById('srvImageSizeLabel');
+            validateAndReadImageFile(
+                file,
+                (dataUrl, sizeText) => {
+                    uploadedServiceImageData = dataUrl;
+                    document.getElementById('srvImageUrlInput').value = '';
+                    if (sizeEl) sizeEl.textContent = `حجم الصورة: ${sizeText} (الحد: ${MAX_IMAGE_KB} Ko)`;
+                    updateLiveServicePreview();
+                },
+                () => {
+                    inputEl.value = '';
+                    uploadedServiceImageData = '';
+                    if (sizeEl) sizeEl.textContent = `الحد الأقصى: ${MAX_IMAGE_KB} Ko`;
+                    updateLiveServicePreview();
+                }
+            );
         }
 
         function previewServiceImage() {
@@ -2664,6 +2718,8 @@ async function fetchConfigFromAppwrite() {
             uploadedServiceImageData = '';
             document.getElementById('srvImageUrlInput').value = '';
             document.getElementById('srvImageFileInput').value = '';
+            const sEl = document.getElementById('srvImageSizeLabel');
+            if (sEl) sEl.textContent = `الحد الأقصى: ${MAX_IMAGE_KB} Ko`;
             updateLiveServicePreview();
         }
 
