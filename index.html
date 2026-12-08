@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Cybinfinitypro - Secrétariat Avancé, Digital & Maintenance</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -604,13 +607,12 @@
         </div>
     </div>
 
-    <!-- OVERLAY وضع الصيانة التفاعلي (متعدد اللغات + أرقام الهواتف + زر فتح Admin Studio لتعطيله) -->
+    <!-- OVERLAY وضع الصيانة / الإصلاحات التفاعلي (متعدد اللغات + أرقام الهواتف + زر فتح Admin Studio لتعطيله) -->
     <div id="maintenanceOverlay" dir="rtl" lang="ar" class="fixed inset-0 z-[9000] hidden bg-[#090d16] text-slate-100 overflow-y-auto flex items-center justify-center p-4 sm:p-6">
         <div class="fixed -top-20 -end-20 w-96 h-96 rounded-full bg-indigo-500/25 blur-[110px] pointer-events-none"></div>
         <div class="fixed -bottom-24 -start-24 w-96 h-96 rounded-full bg-cyan-500/25 blur-[110px] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-xl w-full rounded-[28px] bg-slate-900/90 backdrop-blur-xl border border-white/10 p-6 sm:p-9 text-center shadow-2xl">
-            <!-- شريط تبديل اللغة في واجهة الصيانة -->
             <div class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 p-1.5 rounded-full mb-6" role="group" aria-label="Language switcher">
                 <button type="button" onclick="setMaintenanceLanguage('ar')" id="maint-lang-ar" class="maint-lang-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all bg-gradient-to-r from-indigo-500 to-cyan-500 text-white cursor-pointer">العربية</button>
                 <button type="button" onclick="setMaintenanceLanguage('fr')" id="maint-lang-fr" class="maint-lang-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all text-slate-400 hover:text-white cursor-pointer">Français</button>
@@ -637,7 +639,6 @@
                 <div class="w-2/3 h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 animate-pulse"></div>
             </div>
 
-            <!-- أرقام الهواتف والتواصل المباشر ظاهرة بوضوح في واجهة الصيانة -->
             <div class="mb-6 p-4 rounded-2xl bg-slate-950/70 border border-cyan-400/25 text-start">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span id="maintPhoneBoxTitle" class="text-xs sm:text-sm font-extrabold text-cyan-300 flex items-center gap-2">
@@ -650,7 +651,7 @@
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-3">
-                <button type="button" onclick="silentBackgroundReload(true)" id="maintReloadBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all cursor-pointer flex items-center gap-2">
+                <button type="button" onclick="window.location.reload()" id="maintReloadBtn" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:brightness-110 text-white text-xs sm:text-sm font-extrabold shadow-lg transition-all cursor-pointer flex items-center gap-2">
                     <i class="fa-solid fa-rotate"></i>
                     <span>تحديث الصفحة</span>
                 </button>
@@ -671,7 +672,7 @@
         </div>
     </div>
 
-    <!-- STUDIO ADMIN COMPLET (Accès discret : Ctrl + Shift + A ou Ctrl + Shift + D) -->
+    <!-- STUDIO ADMIN COMPLET -->
     <div id="adminModal" dir="ltr" class="fixed inset-0 z-[9999] hidden bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-5xl w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-6">
             <div class="px-6 py-4 bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 text-white flex items-center justify-between gap-3">
@@ -755,7 +756,7 @@
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="exportFullSiteConfigJson()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-file-export"></i>
-                            <span>Exporter JSON</span>
+                            <span>Exporter JSON (Publier)</span>
                         </button>
                         <label class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-file-import"></i>
@@ -768,11 +769,12 @@
                         </button>
                         <button type="button" onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shadow-sm">
                             <i class="fa-solid fa-right-from-bracket"></i>
-                            <span>Déconnexion (Logout)</span>
+                            <span>Déconnexion</span>
                         </button>
                     </div>
                 </div>
 
+                <!-- PANEL 1: ANNOUNCEMENTS -->
                 <div id="adminPanel-announcements" class="admin-panel space-y-5">
                     <form onsubmit="saveAnnouncement(event)" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
                         <div class="flex items-center justify-between">
@@ -793,12 +795,12 @@
                                        class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">النص بالعربية (AR - تلقائي إذا تُرك فارغا)</label>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">النص بالعربية (AR)</label>
                                 <input type="text" id="annTextArInput" placeholder="اتصل بـ Cybinfinitypro — عروض وخدمات..."
                                        class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">English Text (EN - auto if empty)</label>
+                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">English Text (EN)</label>
                                 <input type="text" id="annTextEnInput" placeholder="Contact Cybinfinitypro — Offers & Services..."
                                        class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
                             </div>
@@ -856,6 +858,7 @@
                     </div>
                 </div>
 
+                <!-- PANEL 2: SERVICES -->
                 <div id="adminPanel-services" class="admin-panel hidden space-y-5">
                     <form onsubmit="saveCustomService(event)" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
                         <div class="flex items-center justify-between">
@@ -940,6 +943,7 @@
                     </div>
                 </div>
 
+                <!-- PANEL 3: PRICING -->
                 <div id="adminPanel-pricing" class="admin-panel hidden space-y-5">
                     <form onsubmit="addPricingOption(event)" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
                         <div class="flex items-center justify-between">
@@ -985,11 +989,12 @@
                     <div id="adminPricingList" class="space-y-2 max-h-72 overflow-y-auto custom-scrollbar"></div>
                 </div>
 
+                <!-- PANEL 4: SETTINGS & MAINTENANCE -->
                 <div id="adminPanel-settings" class="admin-panel hidden space-y-5">
                     <form onsubmit="saveSiteSettings(event)" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
                         <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                             <i class="fa-solid fa-building text-brand-600"></i>
-                            <span>Informations de l'établissement & Coordonnées</span>
+                            <span>Informations de l'établissement, Maintenance & Coordonnées</span>
                         </h4>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1025,22 +1030,16 @@
                                 <div>
                                     <div class="text-sm font-extrabold text-amber-700 dark:text-amber-300 flex items-center gap-2">
                                         <i class="fa-solid fa-triangle-exclamation"></i>
-                                        <span>Mode Maintenance (Page ./mantenance.html sur Render)</span>
+                                        <span>Mode Maintenance / Réparations (Fenêtre Visiteurs)</span>
                                     </div>
                                     <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
-                                        Lorsqu'il est activé, tout visiteur entrant sur le site voit automatiquement la page de maintenance locale sur Render.
+                                        Lorsqu'il est activé, la fenêtre de maintenance / réparations s'affiche automatiquement pour tous les visiteurs non connectés.
                                     </p>
                                 </div>
                                 <label class="inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-amber-400/40 cursor-pointer select-none">
                                     <input type="checkbox" id="cfgMaintenanceModeInput" onchange="toggleMaintenanceQuickSave(this.checked)" class="w-4 h-4 accent-amber-600 rounded">
                                     <span id="cfgMaintenanceStatusLabel" class="text-xs font-extrabold text-slate-800 dark:text-slate-100">Désactivé</span>
                                 </label>
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Chemin du fichier de maintenance (ex: ./mantenance.html)</label>
-                                <input type="text" id="cfgMaintenanceUrlInput" required
-                                       placeholder="./mantenance.html"
-                                       class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                             </div>
                         </div>
 
@@ -1060,17 +1059,20 @@
 
     <script>
         // =========================================================================
-        // تحكم مرن في وضع الصيانة (غير مفعّل تلقائياً ويمكن تفعيله أو تعطيله من Admin Studio)
+        // إعدادات الصيانة والمزامنة التلقائية
         // =========================================================================
         const FORCE_MAINTENANCE_FOR_ALL = false;
-        const MAINTENANCE_PAGE_URL = './mantenance.html';
-
         const ADMIN_PASS_CODE = 'Nouh2026';
+        const REMOTE_CONFIG_URL = './cybinfinitypro-site-config.json';
+        const AUTO_SYNC_INTERVAL_MS = 4000;
+
         const STORAGE_KEY_ANNOUNCEMENTS = 'cybinfinitypro_announcements_v2';
         const STORAGE_KEY_SERVICES = 'cybinfinitypro_services_v2';
         const STORAGE_KEY_PRICING = 'cybinfinitypro_pricing_v2';
         const STORAGE_KEY_CONFIG = 'cybinfinitypro_config_v2';
         const STORAGE_KEY_ADMIN_AUTH = 'cybinfinitypro_admin_auth_v1';
+        const STORAGE_KEY_LAST_SYNC_TS = 'cybinfinitypro_last_sync_ts';
+        const STORAGE_KEY_LAST_REMOTE_HASH = 'cybinfinitypro_last_remote_hash';
 
         const UI_TRANSLATIONS = {
             fr: {
@@ -1384,36 +1386,9 @@
                 svgKey: 'word_writing',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Saisie & Rédaction Complète',
-                        badge: 'Académique & Pro',
-                        items: [
-                            'Mémoires de fin d\'études & thèses',
-                            'Rapports de stage & comptes-rendus',
-                            'Procès-verbaux (PV) & cahiers des charges',
-                            'Lettres de motivation & courriers administratifs'
-                        ]
-                    },
-                    ar: {
-                        title: 'الرقن والتحرير الكامل',
-                        badge: 'أكاديمي ومهني',
-                        items: [
-                            'مذكرات التخرج والرسائل الجامعية',
-                            'تقارير التربص والمحاضر',
-                            'المحاضر (PV) ودفاتر الشروط',
-                            'رسائل التحفيز والمراسلات الإدارية'
-                        ]
-                    },
-                    en: {
-                        title: 'Typing & Full Writing',
-                        badge: 'Academic & Pro',
-                        items: [
-                            'Graduation theses & dissertations',
-                            'Internship reports & summaries',
-                            'Meeting minutes & specifications',
-                            'Cover letters & administrative correspondence'
-                        ]
-                    }
+                    fr: { title: 'Saisie & Rédaction Complète', badge: 'Académique & Pro', items: ['Mémoires de fin d\'études & thèses', 'Rapports de stage & comptes-rendus', 'Procès-verbaux (PV) & cahiers des charges', 'Lettres de motivation & courriers administratifs'] },
+                    ar: { title: 'الرقن والتحرير الكامل', badge: 'أكاديمي ومهني', items: ['مذكرات التخرج والرسائل الجامعية', 'تقارير التربص والمحاضر', 'المحاضر (PV) ودفاتر الشروط', 'رسائل التحفيز والمراسلات الإدارية'] },
+                    en: { title: 'Typing & Full Writing', badge: 'Academic & Pro', items: ['Graduation theses & dissertations', 'Internship reports & summaries', 'Meeting minutes & specifications', 'Cover letters & administrative correspondence'] }
                 },
                 tagSearch: 'memoire these rapport pv cahier des charges lettre courrier redaction saisie مذكرة بحث تقرير thesis report'
             },
@@ -1424,36 +1399,9 @@
                 svgKey: 'cv_doc',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Mise en Page & Normes Académiques',
-                        badge: 'Formatage Pro',
-                        items: [
-                            'Sommaire & table des matières automatique',
-                            'Pagination personnalisée & en-têtes',
-                            'Tables des figures & des tableaux',
-                            'Bibliographie structurée & index'
-                        ]
-                    },
-                    ar: {
-                        title: 'التنسيق والمعايير الأكاديمية',
-                        badge: 'تنسيق احترافي',
-                        items: [
-                            'فهرس تلقائي وجدول المحتويات',
-                            'ترقيم الصفحات والعناوين العلوية',
-                            'جداول الأشكال والرسوم البيانية',
-                            'قائمة المراجع المنظمة والفهارس'
-                        ]
-                    },
-                    en: {
-                        title: 'Formatting & Academic Standards',
-                        badge: 'Pro Formatting',
-                        items: [
-                            'Automated table of contents',
-                            'Custom page numbering & headers',
-                            'Lists of figures & tables',
-                            'Structured bibliography & index'
-                        ]
-                    }
+                    fr: { title: 'Mise en Page & Normes Académiques', badge: 'Formatage Pro', items: ['Sommaire & table des matières automatique', 'Pagination personnalisée & en-têtes', 'Tables des figures & des tableaux', 'Bibliographie structurée & index'] },
+                    ar: { title: 'التنسيق والمعايير الأكاديمية', badge: 'تنسيق احترافي', items: ['فهرس تلقائي وجدول المحتويات', 'ترقيم الصفحات والعناوين العلوية', 'جداول الأشكال والرسوم البيانية', 'قائمة المراجع المنظمة والفهارس'] },
+                    en: { title: 'Formatting & Academic Standards', badge: 'Pro Formatting', items: ['Automated table of contents', 'Custom page numbering & headers', 'Lists of figures & tables', 'Structured bibliography & index'] }
                 },
                 tagSearch: 'mise en page sommaire pagination bibliographie normes relecture formatage تنسيق فهرس ترقيم formatting bibliography'
             },
@@ -1464,36 +1412,9 @@
                 svgKey: 'cv_doc',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Conception de CV & Portfolios',
-                        badge: 'Recrutement',
-                        items: [
-                            'CV professionnels (Canadien, Europass, Modern Design)',
-                            'Lettres de motivation personnalisées',
-                            'Portfolios visuels de présentation de travaux',
-                            'Optimisation pour candidatures'
-                        ]
-                    },
-                    ar: {
-                        title: 'تصميم السير الذاتية والملفات التعريفية',
-                        badge: 'توظيف',
-                        items: [
-                            'سير ذاتية احترافية (كندي، يوروباس، عصري)',
-                            'رسائل تحفيز مخصصة',
-                            'ملفات أعمال بصرية لعرض المشاريع',
-                            'تحسين الملفات لطلبات التوظيف'
-                        ]
-                    },
-                    en: {
-                        title: 'CV & Portfolio Design',
-                        badge: 'Recruitment',
-                        items: [
-                            'Professional CVs (Canadian, Europass, Modern)',
-                            'Tailored cover letters',
-                            'Visual work portfolios',
-                            'Job application optimization'
-                        ]
-                    }
+                    fr: { title: 'Conception de CV & Portfolios', badge: 'Recrutement', items: ['CV professionnels (Canadien, Europass, Modern Design)', 'Lettres de motivation personnalisées', 'Portfolios visuels de présentation de travaux', 'Optimisation pour candidatures'] },
+                    ar: { title: 'تصميم السير الذاتية والملفات التعريفية', badge: 'توظيف', items: ['سير ذاتية احترافية (كندي، يوروباس، عصري)', 'رسائل تحفيز مخصصة', 'ملفات أعمال بصرية لعرض المشاريع', 'تحسين الملفات لطلبات التوظيف'] },
+                    en: { title: 'CV & Portfolio Design', badge: 'Recruitment', items: ['Professional CVs (Canadian, Europass, Modern)', 'Tailored cover letters', 'Visual work portfolios', 'Job application optimization'] }
                 },
                 tagSearch: 'cv canadien europass design portfolio lettre de motivation emploi travail سيرة ذاتية عمل resume'
             },
@@ -1504,36 +1425,9 @@
                 svgKey: 'powerpoint_slides',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Présentations PowerPoint & Prezi',
-                        badge: 'Soutenances',
-                        items: [
-                            'Diaporamas dynamiques pour soutenances & exposés',
-                            'Présentations d\'entreprises & pitchs',
-                            'Animations & visuels haute qualité',
-                            'Modèles sur-mesure'
-                        ]
-                    },
-                    ar: {
-                        title: 'عروض PowerPoint و Prezi التقديمية',
-                        badge: 'مناقشات وعروض',
-                        items: [
-                            'شرائح ديناميكية لمناقشة المذكرات والعروض',
-                            'عروض الشركات والمشاريع',
-                            'حركات وتصاميم عالية الجودة',
-                            'قوالب مخصصة حسب الطلب'
-                        ]
-                    },
-                    en: {
-                        title: 'PowerPoint & Prezi Presentations',
-                        badge: 'Defenses & Pitches',
-                        items: [
-                            'Dynamic slides for defenses & talks',
-                            'Company decks & project pitches',
-                            'High-quality animations & visuals',
-                            'Custom templates'
-                        ]
-                    }
+                    fr: { title: 'Présentations PowerPoint & Prezi', badge: 'Soutenances', items: ['Diaporamas dynamiques pour soutenances & exposés', 'Présentations d\'entreprises & pitchs', 'Animations & visuels haute qualité', 'Modèles sur-mesure'] },
+                    ar: { title: 'عروض PowerPoint و Prezi التقديمية', badge: 'مناقشات وعروض', items: ['شرائح ديناميكية لمناقشة المذكرات والعروض', 'عروض الشركات والمشاريع', 'حركات وتصاميم عالية الجودة', 'قوالب مخصصة حسب الطلب'] },
+                    en: { title: 'PowerPoint & Prezi Presentations', badge: 'Defenses & Pitches', items: ['Dynamic slides for defenses & talks', 'Company decks & project pitches', 'High-quality animations & visuals', 'Custom templates'] }
                 },
                 tagSearch: 'powerpoint prezi soutenance expose presentation diaporama projet عرض تقديمي تخرج slides presentation'
             },
@@ -1544,36 +1438,9 @@
                 svgKey: 'excel_data',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Saisie de Données & Tableaux Excel',
-                        badge: 'Bureautique',
-                        items: [
-                            'Saisie sur Excel & création de bases de données',
-                            'Formules complexes & calculs automatisés',
-                            'Graphiques statistiques & tableaux de bord',
-                            'Gestion de stocks simples'
-                        ]
-                    },
-                    ar: {
-                        title: 'إدخال البيانات وجداول Excel',
-                        badge: 'مكتبية',
-                        items: [
-                            'إدخال البيانات على Excel وإنشاء قواعد بيانات',
-                            'صيغ متقدمة وحسابات آلية',
-                            'رسوم بيانية إحصائية ولوحات متابعة',
-                            'تسيير بسيط للمخزون'
-                        ]
-                    },
-                    en: {
-                        title: 'Data Entry & Excel Spreadsheets',
-                        badge: 'Office Tools',
-                        items: [
-                            'Excel entry & database setup',
-                            'Complex formulas & automated math',
-                            'Statistical charts & dashboards',
-                            'Simple inventory tracking'
-                        ]
-                    }
+                    fr: { title: 'Saisie de Données & Tableaux Excel', badge: 'Bureautique', items: ['Saisie sur Excel & création de bases de données', 'Formules complexes & calculs automatisés', 'Graphiques statistiques & tableaux de bord', 'Gestion de stocks simples'] },
+                    ar: { title: 'إدخال البيانات وجداول Excel', badge: 'مكتبية', items: ['إدخال البيانات على Excel وإنشاء قواعد بيانات', 'صيغ متقدمة وحسابات آلية', 'رسوم بيانية إحصائية ولوحات متابعة', 'تسيير بسيط للمخزون'] },
+                    en: { title: 'Data Entry & Excel Spreadsheets', badge: 'Office Tools', items: ['Excel entry & database setup', 'Complex formulas & automated math', 'Statistical charts & dashboards', 'Simple inventory tracking'] }
                 },
                 tagSearch: 'excel tableau formule graphique base de donnees stock saisie data جداول احصاء spreadsheet formulas'
             },
@@ -1584,36 +1451,9 @@
                 svgKey: 'word_writing',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Transcription, Traduction & Relecture',
-                        badge: 'Multilingue',
-                        items: [
-                            'Transcription d\'audios & manuscrits en Word',
-                            'Traduction (Arabe, Français, Anglais)',
-                            'Correction orthographique & grammaticale',
-                            'Réécriture de style & reformulation'
-                        ]
-                    },
-                    ar: {
-                        title: 'تفريغ الصوتيات والترجمة والتدقيق',
-                        badge: 'متعدد اللغات',
-                        items: [
-                            'تفريغ التسجيلات الصوتية والمخطوطات إلى Word',
-                            'الترجمة (العربية، الفرنسية، الإنجليزية)',
-                            'التصحيح الإملائي والنحوي',
-                            'إعادة الصياغة وتحسين الأسلوب'
-                        ]
-                    },
-                    en: {
-                        title: 'Transcription, Translation & Proofreading',
-                        badge: 'Multilingual',
-                        items: [
-                            'Audio & handwritten notes to Word',
-                            'Translation (Arabic, French, English)',
-                            'Spelling & grammar correction',
-                            'Style rewriting & paraphrasing'
-                        ]
-                    }
+                    fr: { title: 'Transcription, Traduction & Relecture', badge: 'Multilingue', items: ['Transcription d\'audios & manuscrits en Word', 'Traduction (Arabe, Français, Anglais)', 'Correction orthographique & grammaticale', 'Réécriture de style & reformulation'] },
+                    ar: { title: 'تفريغ الصوتيات والترجمة والتدقيق', badge: 'متعدد اللغات', items: ['تفريغ التسجيلات الصوتية والمخطوطات إلى Word', 'الترجمة (العربية، الفرنسية، الإنجليزية)', 'التصحيح الإملائي والنحوي', 'إعادة الصياغة وتحسين الأسلوب'] },
+                    en: { title: 'Transcription, Translation & Proofreading', badge: 'Multilingual', items: ['Audio & handwritten notes to Word', 'Translation (Arabic, French, English)', 'Spelling & grammar correction', 'Style rewriting & paraphrasing'] }
                 },
                 tagSearch: 'transcription traduction correction arabe francais anglais relecture audio ترجمة تدقيق translation proofreading'
             },
@@ -1624,36 +1464,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Inscriptions & Concours Officiels',
-                        badge: 'E-Procédures',
-                        items: [
-                            'Inscriptions universitaires & plateforme Progress',
-                            'Concours de la fonction publique',
-                            'Examens nationaux & diplômes',
-                            'Suivi rigoureux des candidatures'
-                        ]
-                    },
-                    ar: {
-                        title: 'التسجيلات والمسابقات الرسمية',
-                        badge: 'إجراءات إلكترونية',
-                        items: [
-                            'التسجيلات الجامعية ومنصة بروغرس',
-                            'مسابقات الوظيف العمومي',
-                            'الامتحانات الوطنية والشهادات',
-                            'متابعة دقيقة لملفات الترشح'
-                        ]
-                    },
-                    en: {
-                        title: 'Registrations & Official Exams',
-                        badge: 'E-Procedures',
-                        items: [
-                            'University registration & Progress portal',
-                            'Civil service exams',
-                            'National exams & certificates',
-                            'Application tracking'
-                        ]
-                    }
+                    fr: { title: 'Inscriptions & Concours Officiels', badge: 'E-Procédures', items: ['Inscriptions universitaires & plateforme Progress', 'Concours de la fonction publique', 'Examens nationaux & diplômes', 'Suivi rigoureux des candidatures'] },
+                    ar: { title: 'التسجيلات والمسابقات الرسمية', badge: 'إجراءات إلكترونية', items: ['التسجيلات الجامعية ومنصة بروغرس', 'مسابقات الوظيف العمومي', 'الامتحانات الوطنية والشهادات', 'متابعة دقيقة لملفات الترشح'] },
+                    en: { title: 'Registrations & Official Exams', badge: 'E-Procedures', items: ['University registration & Progress portal', 'Civil service exams', 'National exams & certificates', 'Application tracking'] }
                 },
                 tagSearch: 'inscription concours fonction publique universitaire examen etudiant progress تسجيل مسابقة جامعة registration exam'
             },
@@ -1664,36 +1477,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Prise de Rendez-vous Administratifs',
-                        badge: 'Créneaux Rapides',
-                        items: [
-                            'Créneaux administratifs publics & privés',
-                            'Demandes de visa (TLScontact, VFS, BLS...)',
-                            'Rendez-vous organismes officiels',
-                            'Confirmation & impression des formulaires'
-                        ]
-                    },
-                    ar: {
-                        title: 'حجز المواعيد الإدارية والتأشيرات',
-                        badge: 'مواعيد سريعة',
-                        items: [
-                            'مواعيد الهيئات العمومية والخاصة',
-                            'طلبات التأشيرة (TLScontact, VFS, BLS...)',
-                            'مواعيد المصالح الرسمية',
-                            'تأكيد وطباعة الاستمارات'
-                        ]
-                    },
-                    en: {
-                        title: 'Administrative & Visa Appointments',
-                        badge: 'Fast Slots',
-                        items: [
-                            'Public & private agency slots',
-                            'Visa appointments (TLScontact, VFS, BLS...)',
-                            'Official office bookings',
-                            'Form confirmation & printing'
-                        ]
-                    }
+                    fr: { title: 'Prise de Rendez-vous Administratifs', badge: 'Créneaux Rapides', items: ['Créneaux administratifs publics & privés', 'Demandes de visa (TLScontact, VFS, BLS...)', 'Rendez-vous organismes officiels', 'Confirmation & impression des formulaires'] },
+                    ar: { title: 'حجز المواعيد الإدارية والتأشيرات', badge: 'مواعيد سريعة', items: ['مواعيد الهيئات العمومية والخاصة', 'طلبات التأشيرة (TLScontact, VFS, BLS...)', 'مواعيد المصالح الرسمية', 'تأكيد وطباعة الاستمارات'] },
+                    en: { title: 'Administrative & Visa Appointments', badge: 'Fast Slots', items: ['Public & private agency slots', 'Visa appointments (TLScontact, VFS, BLS...)', 'Official office bookings', 'Form confirmation & printing'] }
                 },
                 tagSearch: 'rendez vous visa tls vfs bls creneau موعد فيزا appointment visa'
             },
@@ -1704,36 +1490,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'E-Formulaires & Télé-Procédures',
-                        badge: 'Numérique',
-                        items: [
-                            'Remplissage rigoureux de formulaires en ligne',
-                            'Numérisation & constitution de dossiers PDF',
-                            'Envoi sécurisé sur plateformes ministérielles',
-                            'Suivi des dossiers administratifs'
-                        ]
-                    },
-                    ar: {
-                        title: 'الاستمارات الإلكترونية والملفات الرقمية',
-                        badge: 'رقمي',
-                        items: [
-                            'ملء الاستمارات الإلكترونية بدقة',
-                            'المسح الضوئي وتجهيز ملفات PDF',
-                            'الإرسال الآمن عبر المنصات الرسمية',
-                            'متابعة وضعية الملفات الإدارية'
-                        ]
-                    },
-                    en: {
-                        title: 'E-Forms & Online Procedures',
-                        badge: 'Digital',
-                        items: [
-                            'Accurate online form filling',
-                            'Scanning & PDF file assembly',
-                            'Secure portal submissions',
-                            'Administrative file tracking'
-                        ]
-                    }
+                    fr: { title: 'E-Formulaires & Télé-Procédures', badge: 'Numérique', items: ['Remplissage rigoureux de formulaires en ligne', 'Numérisation & constitution de dossiers PDF', 'Envoi sécurisé sur plateformes ministérielles', 'Suivi des dossiers administratifs'] },
+                    ar: { title: 'الاستمارات الإلكترونية والملفات الرقمية', badge: 'رقمي', items: ['ملء الاستمارات الإلكترونية بدقة', 'المسح الضوئي وتجهيز ملفات PDF', 'الإرسال الآمن عبر المنصات الرسمية', 'متابعة وضعية الملفات الإدارية'] },
+                    en: { title: 'E-Forms & Online Procedures', badge: 'Digital', items: ['Accurate online form filling', 'Scanning & PDF file assembly', 'Secure portal submissions', 'Administrative file tracking'] }
                 },
                 tagSearch: 'formulaire e-administration teleprocedure dossier scanner envoi استمارة ملف forms pdf'
             },
@@ -1744,36 +1503,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Gestion de Comptes & E-mails',
-                        badge: 'Sécurité',
-                        items: [
-                            'Création & sécurisation de boîtes e-mail',
-                            'Récupération de comptes ou mots de passe oubliés',
-                            'Inscription sur plateformes officielles',
-                            'Protection des accès'
-                        ]
-                    },
-                    ar: {
-                        title: 'إدارة الحسابات والبريد الإلكتروني',
-                        badge: 'أمان',
-                        items: [
-                            'إنشاء وتأمين عناوين البريد الإلكتروني',
-                            'استرجاع الحسابات وكلمات المرور المفقودة',
-                            'التسجيل في المنصات الرسمية',
-                            'حماية بيانات الدخول'
-                        ]
-                    },
-                    en: {
-                        title: 'Account & Email Management',
-                        badge: 'Security',
-                        items: [
-                            'Creating & securing email accounts',
-                            'Recovering lost accounts or passwords',
-                            'Signing up on official portals',
-                            'Access protection'
-                        ]
-                    }
+                    fr: { title: 'Gestion de Comptes & E-mails', badge: 'Sécurité', items: ['Création & sécurisation de boîtes e-mail', 'Récupération de comptes ou mots de passe oubliés', 'Inscription sur plateformes officielles', 'Protection des accès'] },
+                    ar: { title: 'إدارة الحسابات والبريد الإلكتروني', badge: 'أمان', items: ['إنشاء وتأمين عناوين البريد الإلكتروني', 'استرجاع الحسابات وكلمات المرور المفقودة', 'التسجيل في المنصات الرسمية', 'حماية بيانات الدخول'] },
+                    en: { title: 'Account & Email Management', badge: 'Security', items: ['Creating & securing email accounts', 'Recovering lost accounts or passwords', 'Signing up on official portals', 'Access protection'] }
                 },
                 tagSearch: 'email compte mot de passe oublie recuperation securite gmail ايميل حساب account recovery'
             },
@@ -1784,36 +1516,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Paiement & Achats en Ligne',
-                        badge: 'Assistance',
-                        items: [
-                            'Paiement de factures électroniques',
-                            'Achat de services en ligne & abonnements',
-                            'Réservation de billets de transport / voyage',
-                            'Accompagnement sécurisé'
-                        ]
-                    },
-                    ar: {
-                        title: 'الدفع الإلكتروني والحجوزات عبر الإنترنت',
-                        badge: 'مرافقة',
-                        items: [
-                            'تسديد الفواتير الإلكترونية',
-                            'شراء الخدمات والاشتراكات الرقمية',
-                            'حجز تذاكر النقل والسفر',
-                            'مرافقة آمنة أثناء العملية'
-                        ]
-                    },
-                    en: {
-                        title: 'Online Payments & Bookings',
-                        badge: 'Assistance',
-                        items: [
-                            'Paying electronic bills',
-                            'Buying online services & subscriptions',
-                            'Travel & transport ticket booking',
-                            'Guided checkout support'
-                        ]
-                    }
+                    fr: { title: 'Paiement & Achats en Ligne', badge: 'Assistance', items: ['Paiement de factures électroniques', 'Achat de services en ligne & abonnements', 'Réservation de billets de transport / voyage', 'Accompagnement sécurisé'] },
+                    ar: { title: 'الدفع الإلكتروني والحجوزات عبر الإنترنت', badge: 'مرافقة', items: ['تسديد الفواتير الإلكترونية', 'شراء الخدمات والاشتراكات الرقمية', 'حجز تذاكر النقل والسفر', 'مرافقة آمنة أثناء العملية'] },
+                    en: { title: 'Online Payments & Bookings', badge: 'Assistance', items: ['Paying electronic bills', 'Buying online services & subscriptions', 'Travel & transport ticket booking', 'Guided checkout support'] }
                 },
                 tagSearch: 'paiement achat carte billet facture virement internet دفع فواتير تذاكر payment tickets'
             },
@@ -1824,36 +1529,9 @@
                 svgKey: 'eadmin_portal',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Recherche Documentaire & Juridique',
-                        badge: 'Recherche',
-                        items: [
-                            'Articles scientifiques & revues',
-                            'Textes de loi & journaux officiels',
-                            'Formulaires officiels & spécimens',
-                            'Téléchargement de documents rares'
-                        ]
-                    },
-                    ar: {
-                        title: 'البحث الوثائقي والقانوني',
-                        badge: 'بحث',
-                        items: [
-                            'المقالات العلمية والمجلات الأكاديمية',
-                            'النصوص القانونية والجرائد الرسمية',
-                            'الاستمارات الرسمية والنماذج',
-                            'تحميل الوثائق والملفات المتخصصة'
-                        ]
-                    },
-                    en: {
-                        title: 'Document & Legal Research',
-                        badge: 'Research',
-                        items: [
-                            'Scientific articles & journals',
-                            'Laws & official gazettes',
-                            'Official forms & templates',
-                            'Hard-to-find document downloads'
-                        ]
-                    }
+                    fr: { title: 'Recherche Documentaire & Juridique', badge: 'Recherche', items: ['Articles scientifiques & revues', 'Textes de loi & journaux officiels', 'Formulaires officiels & spécimens', 'Téléchargement de documents rares'] },
+                    ar: { title: 'البحث الوثائقي والقانوني', badge: 'بحث', items: ['المقالات العلمية والمجلات الأكاديمية', 'النصوص القانونية والجرائد الرسمية', 'الاستمارات الرسمية والنماذج', 'تحميل الوثائق والملفات المتخصصة'] },
+                    en: { title: 'Document & Legal Research', badge: 'Research', items: ['Scientific articles & journals', 'Laws & official gazettes', 'Official forms & templates', 'Hard-to-find document downloads'] }
                 },
                 tagSearch: 'recherche document article scientifique loi journal officiel pdf بحث علمي جريدة رسمية research legal'
             },
@@ -1864,36 +1542,9 @@
                 svgKey: 'print_scan',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Impression & Photocopie Haute Vitesse',
-                        badge: 'A4 & A3',
-                        items: [
-                            'Impression Noir & Blanc et Couleur',
-                            'Formats A4, A3 sur papiers haute qualité',
-                            'Tirage de grande quantité à grande vitesse',
-                            'Duplication de documents'
-                        ]
-                    },
-                    ar: {
-                        title: 'الطباعة والنسخ عالي السرعة',
-                        badge: 'A4 و A3',
-                        items: [
-                            'طباعة أبيض وأسود وملونة',
-                            'مقاسات A4 و A3 على ورق عالي الجودة',
-                            'سحب كميات كبيرة بسرعة عالية',
-                            'نسخ وتكرار الوثائق'
-                        ]
-                    },
-                    en: {
-                        title: 'High-Speed Printing & Copying',
-                        badge: 'A4 & A3',
-                        items: [
-                            'Black & white and color printing',
-                            'A4 & A3 formats on quality paper',
-                            'Fast high-volume print runs',
-                            'Document duplication'
-                        ]
-                    }
+                    fr: { title: 'Impression & Photocopie Haute Vitesse', badge: 'A4 & A3', items: ['Impression Noir & Blanc et Couleur', 'Formats A4, A3 sur papiers haute qualité', 'Tirage de grande quantité à grande vitesse', 'Duplication de documents'] },
+                    ar: { title: 'الطباعة والنسخ عالي السرعة', badge: 'A4 و A3', items: ['طباعة أبيض وأسود وملونة', 'مقاسات A4 و A3 على ورق عالي الجودة', 'سحب كميات كبيرة بسرعة عالية', 'نسخ وتكرار الوثائق'] },
+                    en: { title: 'High-Speed Printing & Copying', badge: 'A4 & A3', items: ['Black & white and color printing', 'A4 & A3 formats on quality paper', 'Fast high-volume print runs', 'Document duplication'] }
                 },
                 tagSearch: 'impression photocopie tirage couleur noir blanc a4 a3 papier طباعة نسخ printing copying'
             },
@@ -1904,36 +1555,9 @@
                 svgKey: 'print_scan',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Numérisation HD & OCR',
-                        badge: 'Scan HD',
-                        items: [
-                            'Scan haute définition en masse',
-                            'Conversion OCR (Image vers texte éditable Word/PDF)',
-                            'Archivage numérique structuré',
-                            'Nettoyage d\'images scannées'
-                        ]
-                    },
-                    ar: {
-                        title: 'المسح الضوئي HD وتحويل OCR',
-                        badge: 'سكانير HD',
-                        items: [
-                            'مسح ضوئي عالي الدقة للوثائق والملفات',
-                            'تحويل الصور إلى نص قابل للتعديل Word / PDF',
-                            'أرشفة رقمية منظمة',
-                            'تنقية وتحسين الصور الممسوحة'
-                        ]
-                    },
-                    en: {
-                        title: 'HD Scanning & OCR',
-                        badge: 'HD Scan',
-                        items: [
-                            'High-definition batch scanning',
-                            'OCR conversion to editable Word/PDF',
-                            'Structured digital archiving',
-                            'Scan cleanup & enhancement'
-                        ]
-                    }
+                    fr: { title: 'Numérisation HD & OCR', badge: 'Scan HD', items: ['Scan haute définition en masse', 'Conversion OCR (Image vers texte éditable Word/PDF)', 'Archivage numérique structuré', 'Nettoyage d\'images scannées'] },
+                    ar: { title: 'المسح الضوئي HD وتحويل OCR', badge: 'سكانير HD', items: ['مسح ضوئي عالي الدقة للوثائق والملفات', 'تحويل الصور إلى نص قابل للتعديل Word / PDF', 'أرشفة رقمية منظمة', 'تنقية وتحسين الصور الممسوحة'] },
+                    en: { title: 'HD Scanning & OCR', badge: 'HD Scan', items: ['High-definition batch scanning', 'OCR conversion to editable Word/PDF', 'Structured digital archiving', 'Scan cleanup & enhancement'] }
                 },
                 tagSearch: 'scan numerisation ocr pdf word image scanner hd مسح ضوئي سكانير scan ocr'
             },
@@ -1944,36 +1568,9 @@
                 svgKey: 'print_scan',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Finition, Reliure & Plastification',
-                        badge: 'Finition Pro',
-                        items: [
-                            'Reliure à spirales (plastique / métal)',
-                            'Reliure thermique pour mémoires',
-                            'Plastification de documents (A4, A3, badges)',
-                            'Découpe & façonnage'
-                        ]
-                    },
-                    ar: {
-                        title: 'التشطيب والتسفير والتغليف الحراري',
-                        badge: 'تشطيب احترافي',
-                        items: [
-                            'تسفير حلزوني (بلاستيك / معدني)',
-                            'تسفير حراري لمذكرات التخرج',
-                            'تغليف الوثائق والبطاقات (A4, A3)',
-                            'قص وتهذيب الأوراق'
-                        ]
-                    },
-                    en: {
-                        title: 'Finishing, Binding & Lamination',
-                        badge: 'Pro Finish',
-                        items: [
-                            'Plastic or metal spiral binding',
-                            'Thermal binding for theses',
-                            'Document & badge lamination (A4, A3)',
-                            'Trimming & finishing'
-                        ]
-                    }
+                    fr: { title: 'Finition, Reliure & Plastification', badge: 'Finition Pro', items: ['Reliure à spirales (plastique / métal)', 'Reliure thermique pour mémoires', 'Plastification de documents (A4, A3, badges)', 'Découpe & façonnage'] },
+                    ar: { title: 'التشطيب والتسفير والتغليف الحراري', badge: 'تشطيب احترافي', items: ['تسفير حلزوني (بلاستيك / معدني)', 'تسفير حراري لمذكرات التخرج', 'تغليف الوثائق والبطاقات (A4, A3)', 'قص وتهذيب الأوراق'] },
+                    en: { title: 'Finishing, Binding & Lamination', badge: 'Pro Finish', items: ['Plastic or metal spiral binding', 'Thermal binding for theses', 'Document & badge lamination (A4, A3)', 'Trimming & finishing'] }
                 },
                 tagSearch: 'reliure spirale plastique metal thermique plastification plastifier couverture تسفير تغليف binding lamination'
             },
@@ -1984,36 +1581,9 @@
                 svgKey: 'print_scan',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Conception Graphique pour Impression',
-                        badge: 'Design Pro',
-                        items: [
-                            'Cartes de visite & cartes d\'invitation',
-                            'Dépliants (flyers), brochures & affiches',
-                            'Étiquettes d\'emballage & badges d\'identification',
-                            'Maquettes de devantures / vitrines de magasins'
-                        ]
-                    },
-                    ar: {
-                        title: 'التصميم الغرافيكي للطباعة',
-                        badge: 'تصميم احترافي',
-                        items: [
-                            'بطاقات العمل وبطاقات الدعوة',
-                            'المطويات (فلاير)، البروشورات والملصقات',
-                            'ملصقات المنتجات وبطاقات التعريف',
-                            'تصاميم واجهات ولافتات المحلات'
-                        ]
-                    },
-                    en: {
-                        title: 'Graphic Design for Print',
-                        badge: 'Pro Design',
-                        items: [
-                            'Business & invitation cards',
-                            'Flyers, brochures & posters',
-                            'Product labels & ID badges',
-                            'Storefront & signage mockups'
-                        ]
-                    }
+                    fr: { title: 'Conception Graphique pour Impression', badge: 'Design Pro', items: ['Cartes de visite & cartes d\'invitation', 'Dépliants (flyers), brochures & affiches', 'Étiquettes d\'emballage & badges d\'identification', 'Maquettes de devantures / vitrines de magasins'] },
+                    ar: { title: 'التصميم الغرافيكي للطباعة', badge: 'تصميم احترافي', items: ['بطاقات العمل وبطاقات الدعوة', 'المطويات (فلاير)، البروشورات والملصقات', 'ملصقات المنتجات وبطاقات التعريف', 'تصاميم واجهات ولافتات المحلات'] },
+                    en: { title: 'Graphic Design for Print', badge: 'Pro Design', items: ['Business & invitation cards', 'Flyers, brochures & posters', 'Product labels & ID badges', 'Storefront & signage mockups'] }
                 },
                 tagSearch: 'carte de visite flyer affiche depliant badge devanture vitrine graphique design تصميم بطاقة flyer poster'
             },
@@ -2024,36 +1594,9 @@
                 svgKey: 'pc_repair',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Diagnostic & Réparation PC',
-                        badge: 'Matériel & Software',
-                        items: [
-                            'Diagnostic pannes matériel/logiciel',
-                            'Changement d\'écran, clavier, batterie, connecteur',
-                            'Passage au disque SSD ultra-rapide',
-                            'Dépoussiérage & changement pâte thermique'
-                        ]
-                    },
-                    ar: {
-                        title: 'تشخيص وإصلاح الحواسيب',
-                        badge: 'عتاد وبرمجيات',
-                        items: [
-                            'تشخيص أعطال العتاد والبرمجيات',
-                            'تغيير الشاشة، لوحة المفاتيح، البطارية أو المنفذ',
-                            'الترقية إلى قرص SSD فائق السرعة',
-                            'تنظيف الغبار وتغيير المعجون الحراري'
-                        ]
-                    },
-                    en: {
-                        title: 'PC Diagnostics & Repair',
-                        badge: 'Hardware & Software',
-                        items: [
-                            'Hardware & software fault diagnostics',
-                            'Screen, keyboard, battery & port replacement',
-                            'High-speed SSD upgrades',
-                            'Dust cleaning & thermal paste renewal'
-                        ]
-                    }
+                    fr: { title: 'Diagnostic & Réparation PC', badge: 'Matériel & Software', items: ['Diagnostic pannes matériel/logiciel', 'Changement d\'écran, clavier, batterie, connecteur', 'Passage au disque SSD ultra-rapide', 'Dépoussiérage & changement pâte thermique'] },
+                    ar: { title: 'تشخيص وإصلاح الحواسيب', badge: 'عتاد وبرمجيات', items: ['تشخيص أعطال العتاد والبرمجيات', 'تغيير الشاشة، لوحة المفاتيح، البطارية أو المنفذ', 'الترقية إلى قرص SSD فائق السرعة', 'تنظيف الغبار وتغيير المعجون الحراري'] },
+                    en: { title: 'PC Diagnostics & Repair', badge: 'Hardware & Software', items: ['Hardware & software fault diagnostics', 'Screen, keyboard, battery & port replacement', 'High-speed SSD upgrades', 'Dust cleaning & thermal paste renewal'] }
                 },
                 tagSearch: 'reparation pc ordinateur portable ecran clavier batterie ssd disque dur pate thermique تصليح حاسوب laptop ssd repair'
             },
@@ -2064,36 +1607,9 @@
                 svgKey: 'phone_repair',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Diagnostic & Réparation Smartphone',
-                        badge: 'Mobiles',
-                        items: [
-                            'Remplacement d\'écrans & batteries d\'origine',
-                            'Réparation nappe de charge & connecteurs',
-                            'Désoxydation suite à dégâts d\'eau',
-                            'Micro-soudure de base'
-                        ]
-                    },
-                    ar: {
-                        title: 'تشخيص وإصلاح الهواتف الذكية',
-                        badge: 'هواتف',
-                        items: [
-                            'تغيير الشاشات والبطاريات',
-                            'إصلاح فلات الشحن ومنافذ التوصيل',
-                            'تنظيف وإزالة الأكسدة بعد تعرض الهاتف للماء',
-                            'أعمال لحام دقيقة (Micro-soldering)'
-                        ]
-                    },
-                    en: {
-                        title: 'Smartphone Diagnostics & Repair',
-                        badge: 'Mobile',
-                        items: [
-                            'Screen & battery replacement',
-                            'Charging flex & connector repair',
-                            'Water damage corrosion cleaning',
-                            'Precision micro-soldering'
-                        ]
-                    }
+                    fr: { title: 'Diagnostic & Réparation Smartphone', badge: 'Mobiles', items: ['Remplacement d\'écrans & batteries d\'origine', 'Réparation nappe de charge & connecteurs', 'Désoxydation suite à dégâts d\'eau', 'Micro-soudure de base'] },
+                    ar: { title: 'تشخيص وإصلاح الهواتف الذكية', badge: 'هواتف', items: ['تغيير الشاشات والبطاريات', 'إصلاح فلات الشحن ومنافذ التوصيل', 'تنظيف وإزالة الأكسدة بعد تعرض الهاتف للماء', 'أعمال لحام دقيقة (Micro-soldering)'] },
+                    en: { title: 'Smartphone Diagnostics & Repair', badge: 'Mobile', items: ['Screen & battery replacement', 'Charging flex & connector repair', 'Water damage corrosion cleaning', 'Precision micro-soldering'] }
                 },
                 tagSearch: 'telephone smartphone iphone samsung ecran batterie eau desoxydation chargeur تصليح هاتف phone screen battery'
             },
@@ -2104,36 +1620,9 @@
                 svgKey: 'windows_office',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Installation, Formatage & Configuration',
-                        badge: 'Windows & Office',
-                        items: [
-                            'Formatage & installation (Windows, Linux, macOS)',
-                            'Mise à jour pilotes (drivers) & périphériques',
-                            'Installation Pack Office (Word, Excel, PowerPoint)',
-                            'Configuration réseau & Wi-Fi'
-                        ]
-                    },
-                    ar: {
-                        title: 'تثبيت الأنظمة والتهيئة (Windows & Office)',
-                        badge: 'ويندوز وأوفيس',
-                        items: [
-                            'تهيئة وتثبيت أنظمة (Windows, Linux, macOS)',
-                            'تحديث التعريفات (Drivers) والملحقات',
-                            'تثبيت حزمة Office (Word, Excel, PowerPoint)',
-                            'إعداد الشبكات و Wi-Fi'
-                        ]
-                    },
-                    en: {
-                        title: 'OS Installation, Formatting & Setup',
-                        badge: 'Windows & Office',
-                        items: [
-                            'Formatting & installing Windows, Linux, macOS',
-                            'Updating drivers & peripherals',
-                            'Installing Office Suite (Word, Excel, PowerPoint)',
-                            'Network & Wi-Fi setup'
-                        ]
-                    }
+                    fr: { title: 'Installation, Formatage & Configuration', badge: 'Windows & Office', items: ['Formatage & installation (Windows, Linux, macOS)', 'Mise à jour pilotes (drivers) & périphériques', 'Installation Pack Office (Word, Excel, PowerPoint)', 'Configuration réseau & Wi-Fi'] },
+                    ar: { title: 'تثبيت الأنظمة والتهيئة (Windows & Office)', badge: 'ويندوز وأوفيس', items: ['تهيئة وتثبيت أنظمة (Windows, Linux, macOS)', 'تحديث التعريفات (Drivers) والملحقات', 'تثبيت حزمة Office (Word, Excel, PowerPoint)', 'إعداد الشبكات و Wi-Fi'] },
+                    en: { title: 'OS Installation, Formatting & Setup', badge: 'Windows & Office', items: ['Formatting & installing Windows, Linux, macOS', 'Updating drivers & peripherals', 'Installing Office Suite (Word, Excel, PowerPoint)', 'Network & Wi-Fi setup'] }
                 },
                 tagSearch: 'formatage windows macos linux office word excel powerpoint driver pilote wifi configuration فورمات ويندوز اوفيس windows drivers wifi'
             },
@@ -2144,36 +1633,9 @@
                 svgKey: 'pc_repair',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Sécurité, Nettoyage & Antivirus',
-                        badge: 'Protection',
-                        items: [
-                            'Suppression de virus, malwares & spyloggers',
-                            'Nettoyage approfondi du système lent',
-                            'Installation d\'antivirus & pare-feu performant',
-                            'Optimisation du démarrage'
-                        ]
-                    },
-                    ar: {
-                        title: 'الأمان والتنظيف ومكافحة الفيروسات',
-                        badge: 'حماية',
-                        items: [
-                            'إزالة الفيروسات والبرمجيات الضارة',
-                            'تنظيف عميق للنظام البطيء',
-                            'تثبيت برامج الحماية وجدار الحماية',
-                            'تسريع إقلاع النظام وتحسين الأداء'
-                        ]
-                    },
-                    en: {
-                        title: 'Security, Cleanup & Antivirus',
-                        badge: 'Protection',
-                        items: [
-                            'Removing viruses, malware & spyware',
-                            'Deep cleanup for slow systems',
-                            'Antivirus & firewall installation',
-                            'Startup & performance tuning'
-                        ]
-                    }
+                    fr: { title: 'Sécurité, Nettoyage & Antivirus', badge: 'Protection', items: ['Suppression de virus, malwares & spyloggers', 'Nettoyage approfondi du système lent', 'Installation d\'antivirus & pare-feu performant', 'Optimisation du démarrage'] },
+                    ar: { title: 'الأمان والتنظيف ومكافحة الفيروسات', badge: 'حماية', items: ['إزالة الفيروسات والبرمجيات الضارة', 'تنظيف عميق للنظام البطيء', 'تثبيت برامج الحماية وجدار الحماية', 'تسريع إقلاع النظام وتحسين الأداء'] },
+                    en: { title: 'Security, Cleanup & Antivirus', badge: 'Protection', items: ['Removing viruses, malware & spyware', 'Deep cleanup for slow systems', 'Antivirus & firewall installation', 'Startup & performance tuning'] }
                 },
                 tagSearch: 'virus antivirus nettoyage spylogger securite lenti optimisation فيروسات حماية antivirus cleanup'
             },
@@ -2184,36 +1646,9 @@
                 svgKey: 'pc_repair',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Sauvegarde & Récupération de Données',
-                        badge: 'Données',
-                        items: [
-                            'Récupération de données effacées accidentellement',
-                            'Extraction depuis disques dur défectueux',
-                            'Sauvegarde automatisée sur Clé USB / Cloud',
-                            'Transfert sécurisé de données'
-                        ]
-                    },
-                    ar: {
-                        title: 'النسخ الاحتياطي واسترجاع البيانات',
-                        badge: 'بيانات',
-                        items: [
-                            'استرجاع الملفات المحذوفة عن طريق الخطأ',
-                            'استخراج البيانات من الأقراص التالفة',
-                            'نسخ احتياطي على فلاش ديسك أو السحابة',
-                            'نقل آمن للبيانات والملفات'
-                        ]
-                    },
-                    en: {
-                        title: 'Backup & Data Recovery',
-                        badge: 'Data',
-                        items: [
-                            'Recovering accidentally deleted files',
-                            'Extracting data from faulty drives',
-                            'USB or cloud backup setup',
-                            'Safe data transfer'
-                        ]
-                    }
+                    fr: { title: 'Sauvegarde & Récupération de Données', badge: 'Données', items: ['Récupération de données effacées accidentellement', 'Extraction depuis disques dur défectueux', 'Sauvegarde automatisée sur Clé USB / Cloud', 'Transfert sécurisé de données'] },
+                    ar: { title: 'النسخ الاحتياطي واسترجاع البيانات', badge: 'بيانات', items: ['استرجاع الملفات المحذوفة عن طريق الخطأ', 'استخراج البيانات من الأقراص التالفة', 'نسخ احتياطي على فلاش ديسك أو السحابة', 'نقل آمن للبيانات والملفات'] },
+                    en: { title: 'Backup & Data Recovery', badge: 'Data', items: ['Recovering accidentally deleted files', 'Extracting data from faulty drives', 'USB or cloud backup setup', 'Safe data transfer'] }
                 },
                 tagSearch: 'recuperation donnees fichier efface disque dur cle usb sauvegarde cloud استرجاع ملفات data recovery backup'
             },
@@ -2224,36 +1659,9 @@
                 svgKey: 'phone_repair',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Déblocage & Flashage',
-                        badge: 'Firmware & Mobile',
-                        items: [
-                            'Déblocage réseau & compte de smartphones',
-                            'Réinitialisation de mots de passe oubliés (PC/Tel)',
-                            'Flashage & mise à jour de firmwares',
-                            'Débloquage sécurisé'
-                        ]
-                    },
-                    ar: {
-                        title: 'فك القفل وتفليش الأنظمة',
-                        badge: 'سوفتوير وهواتف',
-                        items: [
-                            'فك قفل الشبكة والحسابات للهواتف',
-                            'إعادة ضبط كلمات المرور المنسية (حاسوب / هاتف)',
-                            'تفليش وتحديث النظام (Firmware)',
-                            'معالجة برمجية آمنة'
-                        ]
-                    },
-                    en: {
-                        title: 'Unlocking & Flashing',
-                        badge: 'Firmware & Mobile',
-                        items: [
-                            'Phone network & account unlocking',
-                            'Resetting forgotten PC/phone passwords',
-                            'Firmware flashing & updates',
-                            'Safe software servicing'
-                        ]
-                    }
+                    fr: { title: 'Déblocage & Flashage', badge: 'Firmware & Mobile', items: ['Déblocage réseau & compte de smartphones', 'Réinitialisation de mots de passe oubliés (PC/Tel)', 'Flashage & mise à jour de firmwares', 'Débloquage sécurisé'] },
+                    ar: { title: 'فك القفل وتفليش الأنظمة', badge: 'سوفتوير وهواتف', items: ['فك قفل الشبكة والحسابات للهواتف', 'إعادة ضبط كلمات المرور المنسية (حاسوب / هاتف)', 'تفليش وتحديث النظام (Firmware)', 'معالجة برمجية آمنة'] },
+                    en: { title: 'Unlocking & Flashing', badge: 'Firmware & Mobile', items: ['Phone network & account unlocking', 'Resetting forgotten PC/phone passwords', 'Firmware flashing & updates', 'Safe software servicing'] }
                 },
                 tagSearch: 'deblocage flashage mot de passe compte google bypass firmware فلاش فك قفل firmware unlock'
             },
@@ -2264,36 +1672,9 @@
                 svgKey: 'accessories_gear',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Accessoires Téléphone & PC',
-                        badge: 'High-Tech',
-                        items: [
-                            'Coques, verres trempés & protections',
-                            'Câbles, chargeurs rapides, écouteurs, casques',
-                            'Souris, claviers, supports pour PC/Tel',
-                            'Clés USB & cartes mémoire High-Speed'
-                        ]
-                    },
-                    ar: {
-                        title: 'إكسسوارات الهاتف والحاسوب',
-                        badge: 'تقنية',
-                        items: [
-                            'أغطية واقية وزجاج حماية للشاشات',
-                            'كابلات، شواحن سريعة وسماعات',
-                            'فأرات، لوحات مفاتيح وحوامل',
-                            'فلاش ديسك وبطاقات ذاكرة عالية السرعة'
-                        ]
-                    },
-                    en: {
-                        title: 'Phone & PC Accessories',
-                        badge: 'High-Tech',
-                        items: [
-                            'Cases, tempered glass & screen protectors',
-                            'Cables, fast chargers & headphones',
-                            'Mice, keyboards & stands',
-                            'High-speed USB drives & memory cards'
-                        ]
-                    }
+                    fr: { title: 'Accessoires Téléphone & PC', badge: 'High-Tech', items: ['Coques, verres trempés & protections', 'Câbles, chargeurs rapides, écouteurs, casques', 'Souris, claviers, supports pour PC/Tel', 'Clés USB & cartes mémoire High-Speed'] },
+                    ar: { title: 'إكسسوارات الهاتف والحاسوب', badge: 'تقنية', items: ['أغطية واقية وزجاج حماية للشاشات', 'كابلات، شواحن سريعة وسماعات', 'فأرات، لوحات مفاتيح وحوامل', 'فلاش ديسك وبطاقات ذاكرة عالية السرعة'] },
+                    en: { title: 'Phone & PC Accessories', badge: 'High-Tech', items: ['Cases, tempered glass & screen protectors', 'Cables, fast chargers & headphones', 'Mice, keyboards & stands', 'High-speed USB drives & memory cards'] }
                 },
                 tagSearch: 'accessoire coque verre trempe cable chargeur ecouteur souris clavier cle usb carte memoire اكسسوارات accessories charger usb'
             },
@@ -2304,36 +1685,9 @@
                 svgKey: 'accessories_gear',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Consommables de Bureau',
-                        badge: 'Fournitures',
-                        items: [
-                            'Rames de papier (A4, A3) qualité supérieure',
-                            'Cartouches d\'encre & toners toutes marques',
-                            'Pochettes, reliures & chemises',
-                            'Fournitures de bureau essentielles'
-                        ]
-                    },
-                    ar: {
-                        title: 'مستلزمات ومستهلكات المكتب',
-                        badge: 'لوازم مكتبية',
-                        items: [
-                            'رزم ورق (A4, A3) بجودة عالية',
-                            'أحبار وطونر لمختلف الطابعات',
-                            'حافظات أوراق، أغلفة تسفير وملفات',
-                            'أدوات ومستلزمات مكتبية أساسية'
-                        ]
-                    },
-                    en: {
-                        title: 'Office Consumables',
-                        badge: 'Supplies',
-                        items: [
-                            'Premium A4 & A3 paper reams',
-                            'Ink cartridges & toners for major brands',
-                            'Sheet protectors, covers & folders',
-                            'Essential office supplies'
-                        ]
-                    }
+                    fr: { title: 'Consommables de Bureau', badge: 'Fournitures', items: ['Rames de papier (A4, A3) qualité supérieure', 'Cartouches d\'encre & toners toutes marques', 'Pochettes, reliures & chemises', 'Fournitures de bureau essentielles'] },
+                    ar: { title: 'مستلزمات ومستهلكات المكتب', badge: 'لوازم مكتبية', items: ['رزم ورق (A4, A3) بجودة عالية', 'أحبار وطونر لمختلف الطابعات', 'حافظات أوراق، أغلفة تسفير وملفات', 'أدوات ومستلزمات مكتبية أساسية'] },
+                    en: { title: 'Office Consumables', badge: 'Supplies', items: ['Premium A4 & A3 paper reams', 'Ink cartridges & toners for major brands', 'Sheet protectors, covers & folders', 'Essential office supplies'] }
                 },
                 tagSearch: 'papier rame cartouche encre toner pochette chemise fournitures ورق حبر مستلزمات paper ink toner'
             },
@@ -2344,36 +1698,9 @@
                 svgKey: 'accessories_gear',
                 customImage: '',
                 i18n: {
-                    fr: {
-                        title: 'Recharges & Cartes de Services',
-                        badge: 'Recharges',
-                        items: [
-                            'Recharges téléphoniques (Mobilis, Djezzy, Ooredoo...)',
-                            'Cartes cadeaux & abonnements',
-                            'Cartes de services en ligne',
-                            'Service disponible instantanément'
-                        ]
-                    },
-                    ar: {
-                        title: 'التعبئة وبطاقات الخدمات',
-                        badge: 'تعبئة فورية',
-                        items: [
-                            'تعبئة رصيد الهاتف (موبيليس، جيزي، أوريدو...)',
-                            'بطاقات الهدايا والاشتراكات',
-                            'بطاقات الخدمات الإلكترونية',
-                            'خدمة متوفرة بشكل فوري'
-                        ]
-                    },
-                    en: {
-                        title: 'Top-Ups & Service Cards',
-                        badge: 'Instant Top-Up',
-                        items: [
-                            'Mobile top-ups (Mobilis, Djezzy, Ooredoo...)',
-                            'Gift cards & subscriptions',
-                            'Online service cards',
-                            'Instant availability'
-                        ]
-                    }
+                    fr: { title: 'Recharges & Cartes de Services', badge: 'Recharges', items: ['Recharges téléphoniques (Mobilis, Djezzy, Ooredoo...)', 'Cartes cadeaux & abonnements', 'Cartes de services en ligne', 'Service disponible instantanément'] },
+                    ar: { title: 'التعبئة وبطاقات الخدمات', badge: 'تعبئة فورية', items: ['تعبئة رصيد الهاتف (موبيليس، جيزي، أوريدو...)', 'بطاقات الهدايا والاشتراكات', 'بطاقات الخدمات الإلكترونية', 'خدمة متوفرة بشكل فوري'] },
+                    en: { title: 'Top-Ups & Service Cards', badge: 'Instant Top-Up', items: ['Mobile top-ups (Mobilis, Djezzy, Ooredoo...)', 'Gift cards & subscriptions', 'Online service cards', 'Instant availability'] }
                 },
                 tagSearch: 'recharge flexy djezzy ooredoo mobilis carte cadeau abonnement فليكسي تعبئة top-up gift card'
             }
@@ -2447,6 +1774,21 @@
             if (!field) return '';
             if (typeof field === 'string') return field;
             return field[lang] || field.fr || field.ar || field.en || '';
+        }
+
+        function computeStateSignature(dataObj) {
+            const str = JSON.stringify({
+                announcements: dataObj.announcements,
+                services: dataObj.services,
+                pricing: dataObj.pricing,
+                config: dataObj.config
+            });
+            let h = 2166136261;
+            for (let i = 0; i < str.length; i++) {
+                h ^= str.charCodeAt(i);
+                h = Math.imul(h, 16777619);
+            }
+            return (h >>> 0).toString(16);
         }
 
         function getServiceSvg(svgKey, titleText = '') {
@@ -2537,12 +1879,18 @@
             } catch (e) {}
         }
 
-        function saveAllStateToStorage() {
+        function saveAllStateToStorage(markSync = true) {
             try {
                 localStorage.setItem(STORAGE_KEY_ANNOUNCEMENTS, JSON.stringify(announcements));
                 localStorage.setItem(STORAGE_KEY_SERVICES, JSON.stringify(SERVICES_DATA));
                 localStorage.setItem(STORAGE_KEY_PRICING, JSON.stringify(DEVIS_PRICING));
                 localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(siteConfig));
+                if (markSync) {
+                    const nowTs = Date.now();
+                    localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(nowTs));
+                    const sig = computeStateSignature({ announcements, services: SERVICES_DATA, pricing: DEVIS_PRICING, config: siteConfig });
+                    localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, sig);
+                }
             } catch (e) {
                 showToast('Stockage local plein : utilisez un lien d\'image ou une image plus légère.');
             }
@@ -2819,6 +2167,7 @@
                 sessionStorage.setItem(STORAGE_KEY_ADMIN_AUTH, '1');
                 errEl.classList.add('hidden');
                 showAdminDashboard();
+                enforceMaintenanceModeIfNeeded();
             } else {
                 errEl.classList.remove('hidden');
                 inputEl.focus();
@@ -2966,12 +2315,12 @@
                 });
             }
 
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             renderTopTicker();
             renderAdminAnnouncementsList();
             cancelEditAnnouncement();
-            triggerBackgroundRefresh('announcement_saved');
-            showToast('Annonce enregistrée et synchronisée.');
+            notifyOtherTabs('announcement_saved');
+            showToast('Annonce enregistrée ! Exportez JSON pour publier aux visiteurs distants.');
         }
 
         function editAnnouncement(id) {
@@ -3019,18 +2368,18 @@
             const item = announcements.find(a => a.id === id);
             if (!item) return;
             item.active = !item.active;
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             renderTopTicker();
             renderAdminAnnouncementsList();
-            triggerBackgroundRefresh('announcement_updated');
+            notifyOtherTabs('announcement_updated');
         }
 
         function deleteAnnouncement(id) {
             announcements = announcements.filter(a => a.id !== id);
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             renderTopTicker();
             renderAdminAnnouncementsList();
-            triggerBackgroundRefresh('announcement_updated');
+            notifyOtherTabs('announcement_updated');
         }
 
         function renderAdminAnnouncementsList() {
@@ -3153,12 +2502,12 @@
                 });
             }
 
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             renderServices();
             renderAdminServicesList();
             cancelEditService();
-            triggerBackgroundRefresh('service_saved');
-            showToast('Service enregistré et synchronisé.');
+            notifyOtherTabs('service_saved');
+            showToast('Service enregistré avec succès.');
         }
 
         function editServiceItem(id) {
@@ -3198,10 +2547,10 @@
 
         function deleteServiceItem(id) {
             SERVICES_DATA = SERVICES_DATA.filter(s => s.id !== id);
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             renderServices();
             renderAdminServicesList();
-            triggerBackgroundRefresh('service_deleted');
+            notifyOtherTabs('service_deleted');
         }
 
         function renderAdminServicesList() {
@@ -3245,7 +2594,7 @@
             if (!DEVIS_PRICING[cat] || !DEVIS_PRICING[cat][idx]) return;
             const currentVal = parseFloat(DEVIS_PRICING[cat][idx].basePrice) || 0;
             DEVIS_PRICING[cat][idx].basePrice = Math.max(0, currentVal + delta);
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             updateDevisOptions();
             renderAdminPricingList();
             showToast('Montant mis à jour.');
@@ -3292,7 +2641,7 @@
                 showToast('Prestation tarifaire ajoutée.');
             }
 
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             updateDevisOptions();
             renderAdminPricingList();
             cancelEditPricingOption();
@@ -3301,7 +2650,7 @@
         function deletePricingOption(cat, idx) {
             if (!DEVIS_PRICING[cat]) return;
             DEVIS_PRICING[cat].splice(idx, 1);
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             updateDevisOptions();
             renderAdminPricingList();
         }
@@ -3502,14 +2851,10 @@
 
         function toggleMaintenanceQuickSave(checked) {
             siteConfig.maintenanceMode = !!checked;
-            const urlInput = document.getElementById('cfgMaintenanceUrlInput');
-            if (urlInput && urlInput.value.trim()) {
-                siteConfig.maintenanceUrl = urlInput.value.trim();
-            }
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             syncMaintenanceBadgeUI();
             enforceMaintenanceModeIfNeeded();
-            triggerBackgroundRefresh('maintenance');
+            notifyOtherTabs('maintenance');
             showToast(checked ? 'Mode maintenance ACTIVÉ.' : 'Mode maintenance DÉSACTIVÉ.');
         }
 
@@ -3520,30 +2865,27 @@
             document.getElementById('cfgHoursInput').value = siteConfig.openingHours || '';
             document.getElementById('cfgMapsUrlInput').value = siteConfig.mapsUrl || '';
             const maintCb = document.getElementById('cfgMaintenanceModeInput');
-            const maintUrl = document.getElementById('cfgMaintenanceUrlInput');
             if (maintCb) maintCb.checked = !!siteConfig.maintenanceMode;
-            if (maintUrl) maintUrl.value = siteConfig.maintenanceUrl || MAINTENANCE_PAGE_URL || DEFAULT_SITE_CONFIG.maintenanceUrl;
             syncMaintenanceBadgeUI();
         }
 
         function saveSiteSettings(event) {
             event.preventDefault();
             const maintCb = document.getElementById('cfgMaintenanceModeInput');
-            const maintUrl = document.getElementById('cfgMaintenanceUrlInput');
             siteConfig = {
+                ...siteConfig,
                 brandName: document.getElementById('cfgBrandNameInput').value.trim() || 'Cybinfinitypro',
                 phonesDisplay: document.getElementById('cfgPhonesDisplayInput').value.trim(),
                 whatsappNumber: document.getElementById('cfgWhatsappNumberInput').value.trim().replace(/\D/g, ''),
                 openingHours: document.getElementById('cfgHoursInput').value.trim(),
                 mapsUrl: document.getElementById('cfgMapsUrlInput').value.trim(),
-                maintenanceMode: maintCb ? !!maintCb.checked : !!siteConfig.maintenanceMode,
-                maintenanceUrl: (maintUrl && maintUrl.value.trim()) ? maintUrl.value.trim() : (MAINTENANCE_PAGE_URL || DEFAULT_SITE_CONFIG.maintenanceUrl)
+                maintenanceMode: maintCb ? !!maintCb.checked : !!siteConfig.maintenanceMode
             };
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             applySiteSettingsToDom();
             syncMaintenanceBadgeUI();
             enforceMaintenanceModeIfNeeded();
-            triggerBackgroundRefresh('settings');
+            notifyOtherTabs('settings');
             const notice = document.getElementById('cfgSavedNotice');
             notice.classList.remove('hidden');
             setTimeout(() => notice.classList.add('hidden'), 3000);
@@ -3598,6 +2940,7 @@
             a.download = 'cybinfinitypro-site-config.json';
             a.click();
             URL.revokeObjectURL(url);
+            showToast('Fichier cybinfinitypro-site-config.json exporté !');
         }
 
         function importFullSiteConfigJson(event) {
@@ -3615,11 +2958,13 @@
                         if (parsed.pricing && typeof parsed.pricing === 'object') DEVIS_PRICING = parsed.pricing;
                         if (parsed.config && typeof parsed.config === 'object') siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed.config };
                     }
-                    saveAllStateToStorage();
+                    saveAllStateToStorage(true);
                     applySiteSettingsToDom();
                     renderTopTicker();
                     renderServices();
                     updateDevisOptions();
+                    enforceMaintenanceModeIfNeeded();
+                    notifyOtherTabs('json_imported');
                     showAdminDashboard();
                     showToast('Configuration importée avec succès.');
                 } catch (err) {
@@ -3635,11 +2980,13 @@
             SERVICES_DATA = JSON.parse(JSON.stringify(INITIAL_SERVICES_DATA));
             DEVIS_PRICING = JSON.parse(JSON.stringify(INITIAL_DEVIS_PRICING));
             siteConfig = { ...DEFAULT_SITE_CONFIG };
-            saveAllStateToStorage();
+            saveAllStateToStorage(true);
             applySiteSettingsToDom();
             renderTopTicker();
             renderServices();
             updateDevisOptions();
+            enforceMaintenanceModeIfNeeded();
+            notifyOtherTabs('reset');
             showAdminDashboard();
             showToast('Données réinitialisées par défaut.');
         }
@@ -4065,83 +3412,104 @@
 
         window.addEventListener('resize', applyAutomaticDeviceAdaptation);
         window.addEventListener('orientationchange', applyAutomaticDeviceAdaptation);
+
         // =========================================================================
-        // نظام التحديث والمزامنة في الخلفية (Background Refresh & Live Sync)
+        // نظام التحديث التلقائي والمزامنة لجميع الزوار (Auto-Reload & Live Sync)
         // =========================================================================
-        const SYNC_CHANNEL_NAME = 'cybinfinitypro_live_sync_v1';
+        const SYNC_CHANNEL_NAME = 'cybinfinitypro_live_sync_v2';
         let syncChannel = null;
+        let isApplyingRemoteReload = false;
+
         try {
             if ('BroadcastChannel' in window) {
                 syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
                 syncChannel.onmessage = function(ev) {
                     if (ev && ev.data && ev.data.type === 'SYNC_UPDATE') {
-                        silentBackgroundReload(false);
+                        handleLiveUpdateDetected(false);
                     }
                 };
             }
         } catch (e) {}
 
-        function triggerBackgroundRefresh(reason = 'update') {
+        function notifyOtherTabs(reason = 'update') {
             const stamp = String(Date.now());
             try {
-                localStorage.setItem('cybinfinitypro_last_sync_ts', stamp);
+                localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, stamp);
             } catch (e) {}
             if (syncChannel) {
                 try {
                     syncChannel.postMessage({ type: 'SYNC_UPDATE', reason, ts: stamp });
                 } catch (e) {}
             }
-            setTimeout(() => {
-                silentBackgroundReload(false);
-            }, 120);
         }
 
-        async function fetchRemoteConfigIfAvailable() {
-            try {
-                const resp = await fetch('./cybinfinitypro-site-config.json?t=' + Date.now(), { cache: 'no-store' });
-                if (!resp.ok) return false;
-                const parsed = await resp.json();
-                if (!parsed || typeof parsed !== 'object') return false;
-
-                const localTs = Number(localStorage.getItem('cybinfinitypro_last_sync_ts') || '0');
-                const remoteTs = Number(parsed.updatedAt || '0');
-                if (remoteTs > localTs) {
-                    if (Array.isArray(parsed.announcements)) announcements = parsed.announcements;
-                    if (Array.isArray(parsed.services)) SERVICES_DATA = parsed.services;
-                    if (parsed.pricing && typeof parsed.pricing === 'object') DEVIS_PRICING = parsed.pricing;
-                    if (parsed.config && typeof parsed.config === 'object') siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed.config };
-                    saveAllStateToStorage();
-                    localStorage.setItem('cybinfinitypro_last_sync_ts', String(remoteTs));
-                    return true;
-                }
-            } catch (e) {}
-            return false;
+        function applyParsedConfigObject(parsed) {
+            if (!parsed || typeof parsed !== 'object') return false;
+            if (Array.isArray(parsed.announcements)) announcements = parsed.announcements;
+            if (Array.isArray(parsed.services)) SERVICES_DATA = parsed.services;
+            if (parsed.pricing && typeof parsed.pricing === 'object') DEVIS_PRICING = parsed.pricing;
+            if (parsed.config && typeof parsed.config === 'object') {
+                siteConfig = { ...DEFAULT_SITE_CONFIG, ...parsed.config };
+            }
+            saveAllStateToStorage(false);
+            return true;
         }
 
-        async function silentBackgroundReload(notifyUser = false) {
-            const prevAnnJson = JSON.stringify(announcements);
-            const prevSrvJson = JSON.stringify(SERVICES_DATA);
-            const prevCfgJson = JSON.stringify(siteConfig);
+        function handleLiveUpdateDetected(shouldHardReloadForVisitors = true) {
+            const isAdminModalOpen = !document.getElementById('adminModal')?.classList.contains('hidden');
+            const isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEY_ADMIN_AUTH) === '1';
+
+            if (shouldHardReloadForVisitors && !isAdminModalOpen && !isAdminLoggedIn && !isApplyingRemoteReload) {
+                isApplyingRemoteReload = true;
+                window.location.reload();
+                return;
+            }
 
             loadSiteState();
-            await fetchRemoteConfigIfAvailable();
-
-            const changed = (
-                JSON.stringify(announcements) !== prevAnnJson ||
-                JSON.stringify(SERVICES_DATA) !== prevSrvJson ||
-                JSON.stringify(siteConfig) !== prevCfgJson
-            );
-
             applySiteSettingsToDom();
             renderTopTicker();
             renderServices();
             updateDevisOptions();
             enforceMaintenanceModeIfNeeded();
+        }
 
-            if (notifyUser) {
-                showToast(currentLang === 'ar' ? 'تم تحديث بيانات الموقع' : 'Site actualisé');
-            }
-            return changed;
+        async function checkRemoteConfigAndAutoSync(isInitialLoad = false) {
+            try {
+                const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
+                const resp = await fetch(cacheBuster, {
+                    cache: 'no-store',
+                    headers: {
+                        'Cache-Control': 'no-cache, no-store, must-revalidate',
+                        'Pragma': 'no-cache'
+                    }
+                });
+                if (!resp.ok) return false;
+
+                const parsed = await resp.json();
+                if (!parsed || typeof parsed !== 'object') return false;
+
+                const remoteSig = computeStateSignature(parsed);
+                const lastKnownSig = localStorage.getItem(STORAGE_KEY_LAST_REMOTE_HASH) || '';
+                const currentSig = computeStateSignature({
+                    announcements,
+                    services: SERVICES_DATA,
+                    pricing: DEVIS_PRICING,
+                    config: siteConfig
+                });
+
+                if (remoteSig !== currentSig || (lastKnownSig && remoteSig !== lastKnownSig)) {
+                    applyParsedConfigObject(parsed);
+                    localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, remoteSig);
+                    if (parsed.updatedAt) {
+                        localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(parsed.updatedAt));
+                    }
+                    if (!isInitialLoad) {
+                        handleLiveUpdateDetected(true);
+                    }
+                    return true;
+                }
+            } catch (e) {}
+            return false;
         }
 
         window.addEventListener('storage', function(e) {
@@ -4151,21 +3519,25 @@
                 e.key === STORAGE_KEY_SERVICES ||
                 e.key === STORAGE_KEY_PRICING ||
                 e.key === STORAGE_KEY_CONFIG ||
-                e.key === 'cybinfinitypro_last_sync_ts'
+                e.key === STORAGE_KEY_LAST_SYNC_TS
             ) {
-                silentBackgroundReload(false);
+                handleLiveUpdateDetected(false);
             }
         });
 
         document.addEventListener('visibilitychange', function() {
             if (document.visibilityState === 'visible') {
-                silentBackgroundReload(false);
+                checkRemoteConfigAndAutoSync(false);
             }
         });
 
+        window.addEventListener('focus', function() {
+            checkRemoteConfigAndAutoSync(false);
+        });
+
         setInterval(() => {
-            silentBackgroundReload(false);
-        }, 5000);
+            checkRemoteConfigAndAutoSync(false);
+        }, AUTO_SYNC_INTERVAL_MS);
 
         document.addEventListener('DOMContentLoaded', async () => {
             try {
@@ -4176,7 +3548,8 @@
             } catch (e) {}
 
             loadSiteState();
-            await fetchRemoteConfigIfAvailable();
+            await checkRemoteConfigAndAutoSync(true);
+
             applySiteSettingsToDom();
             enforceMaintenanceModeIfNeeded();
             applyAutomaticDeviceAdaptation();
