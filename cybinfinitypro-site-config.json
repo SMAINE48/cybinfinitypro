@@ -1,5 +1,5 @@
 {
-  "updatedAt": 1796760662632,
+  "updatedAt": 1796766800930,
   "announcements": [
     {
       "id": "ann-contact-promo",
@@ -15,7 +15,7 @@
       },
       "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80",
       "link": "#contact",
-      "active": true
+      "active": false
     },
     {
       "id": "ann-2",
@@ -31,7 +31,7 @@
       },
       "image": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=400&q=80",
       "link": "#services",
-      "active": true
+      "active": false
     },
     {
       "id": "ann-3",
@@ -47,7 +47,7 @@
       },
       "image": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=400&q=80",
       "link": "#contact",
-      "active": true
+      "active": false
     }
   ],
   "services": [
