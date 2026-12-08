@@ -1,12 +1,5 @@
 {
-  "updatedAt": "2026-12-08T18:00:00Z",
-  "maintenanceMode": false,
-  "brandName": "CYB ∞ PRO",
-  "phone": "+213 541 09 46 83 / +213 659 90 80 11",
-  "whatsapp": "213541094683",
-  "address": "مقابل جامعة الحقوق، الشلف",
-  "openingHours": "08:00 - 19:00",
-  "mapsUrl": "https://maps.app.goo.gl/hNP49oocmrHrzB3Z7",
+  "updatedAt": 1765219200000,
   "announcements": [
     {
       "id": "ann-contact-promo",
@@ -23,6 +16,1008 @@
       "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80",
       "link": "#contact",
       "active": true
+    }
+  ],
+  "services": [
+    {
+      "id": "sec-1",
+      "category": "secretariat",
+      "icon": "fa-file-lines",
+      "svgKey": "word_writing",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Saisie & Rédaction Complète",
+          "badge": "Académique & Pro",
+          "items": [
+            "Mémoires de fin d'études & thèses",
+            "Rapports de stage & comptes-rendus",
+            "Procès-verbaux (PV) & cahiers des charges",
+            "Lettres de motivation & courriers administratifs"
+          ]
+        },
+        "ar": {
+          "title": "الرقن والتحرير الكامل",
+          "badge": "أكاديمي ومهني",
+          "items": [
+            "مذكرات التخرج والرسائل الجامعية",
+            "تقارير التربص والمحاضر",
+            "المحاضر (PV) ودفاتر الشروط",
+            "رسائل التحفيز والمراسلات الإدارية"
+          ]
+        },
+        "en": {
+          "title": "Typing & Full Writing",
+          "badge": "Academic & Pro",
+          "items": [
+            "Graduation theses & dissertations",
+            "Internship reports & summaries",
+            "Meeting minutes & specifications",
+            "Cover letters & administrative correspondence"
+          ]
+        }
+      },
+      "tagSearch": "memoire these rapport pv cahier des charges lettre courrier redaction saisie مذكرة بحث تقرير thesis report"
+    },
+    {
+      "id": "sec-2",
+      "category": "secretariat",
+      "icon": "fa-align-left",
+      "svgKey": "cv_doc",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Mise en Page & Normes Académiques",
+          "badge": "Formatage Pro",
+          "items": [
+            "Sommaire & table des matières automatique",
+            "Pagination personnalisée & en-têtes",
+            "Tables des figures & des tableaux",
+            "Bibliographie structurée & index"
+          ]
+        },
+        "ar": {
+          "title": "التنسيق والمعايير الأكاديمية",
+          "badge": "تنسيق احترافي",
+          "items": [
+            "فهرس تلقائي وجدول المحتويات",
+            "ترقيم الصفحات والعناوين العلوية",
+            "جداول الأشكال والرسوم البيانية",
+            "قائمة المراجع المنظمة والفهارس"
+          ]
+        },
+        "en": {
+          "title": "Formatting & Academic Standards",
+          "badge": "Pro Formatting",
+          "items": [
+            "Automated table of contents",
+            "Custom page numbering & headers",
+            "Lists of figures & tables",
+            "Structured bibliography & index"
+          ]
+        }
+      },
+      "tagSearch": "mise en page sommaire pagination bibliographie normes relecture formatage تنسيق فهرس ترقيم formatting bibliography"
+    },
+    {
+      "id": "sec-3",
+      "category": "secretariat",
+      "icon": "fa-id-card",
+      "svgKey": "cv_doc",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Conception de CV & Portfolios",
+          "badge": "Recrutement",
+          "items": [
+            "CV professionnels (Canadien, Europass, Modern Design)",
+            "Lettres de motivation personnalisées",
+            "Portfolios visuels de présentation de travaux",
+            "Optimisation pour candidatures"
+          ]
+        },
+        "ar": {
+          "title": "تصميم السير الذاتية والملفات التعريفية",
+          "badge": "توظيف",
+          "items": [
+            "سير ذاتية احترافية (كندي، يوروباس، عصري)",
+            "رسائل تحفيز مخصصة",
+            "ملفات أعمال بصرية لعرض المشاريع",
+            "تحسين الملفات لطلبات التوظيف"
+          ]
+        },
+        "en": {
+          "title": "CV & Portfolio Design",
+          "badge": "Recruitment",
+          "items": [
+            "Professional CVs (Canadian, Europass, Modern)",
+            "Tailored cover letters",
+            "Visual work portfolios",
+            "Job application optimization"
+          ]
+        }
+      },
+      "tagSearch": "cv canadien europass design portfolio lettre de motivation emploi travail سيرة ذاتية عمل resume"
+    },
+    {
+      "id": "sec-4",
+      "category": "secretariat",
+      "icon": "fa-display",
+      "svgKey": "powerpoint_slides",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Présentations PowerPoint & Prezi",
+          "badge": "Soutenances",
+          "items": [
+            "Diaporamas dynamiques pour soutenances & exposés",
+            "Présentations d'entreprises & pitchs",
+            "Animations & visuels haute qualité",
+            "Modèles sur-mesure"
+          ]
+        },
+        "ar": {
+          "title": "عروض PowerPoint و Prezi التقديمية",
+          "badge": "مناقشات وعروض",
+          "items": [
+            "شرائح ديناميكية لمناقشة المذكرات والعروض",
+            "عروض الشركات والمشاريع",
+            "حركات وتصاميم عالية الجودة",
+            "قوالب مخصصة حسب الطلب"
+          ]
+        },
+        "en": {
+          "title": "PowerPoint & Prezi Presentations",
+          "badge": "Defenses & Pitches",
+          "items": [
+            "Dynamic slides for defenses & talks",
+            "Company decks & project pitches",
+            "High-quality animations & visuals",
+            "Custom templates"
+          ]
+        }
+      },
+      "tagSearch": "powerpoint prezi soutenance expose presentation diaporama projet عرض تقديمي تخرج slides presentation"
+    },
+    {
+      "id": "sec-5",
+      "category": "secretariat",
+      "icon": "fa-table",
+      "svgKey": "excel_data",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Saisie de Données & Tableaux Excel",
+          "badge": "Bureautique",
+          "items": [
+            "Saisie sur Excel & création de bases de données",
+            "Formules complexes & calculs automatisés",
+            "Graphiques statistiques & tableaux de bord",
+            "Gestion de stocks simples"
+          ]
+        },
+        "ar": {
+          "title": "إدخال البيانات وجداول Excel",
+          "badge": "مكتبية",
+          "items": [
+            "إدخال البيانات على Excel وإنشاء قواعد بيانات",
+            "صيغ متقدمة وحسابات آلية",
+            "رسوم بيانية إحصائية ولوحات متابعة",
+            "تسيير بسيط للمخزون"
+          ]
+        },
+        "en": {
+          "title": "Data Entry & Excel Spreadsheets",
+          "badge": "Office Tools",
+          "items": [
+            "Excel entry & database setup",
+            "Complex formulas & automated math",
+            "Statistical charts & dashboards",
+            "Simple inventory tracking"
+          ]
+        }
+      },
+      "tagSearch": "excel tableau formule graphique base de donnees stock saisie data جداول احصاء spreadsheet formulas"
+    },
+    {
+      "id": "sec-6",
+      "category": "secretariat",
+      "icon": "fa-language",
+      "svgKey": "word_writing",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Transcription, Traduction & Relecture",
+          "badge": "Multilingue",
+          "items": [
+            "Transcription d'audios & manuscrits en Word",
+            "Traduction (Arabe, Français, Anglais)",
+            "Correction orthographique & grammaticale",
+            "Réécriture de style & reformulation"
+          ]
+        },
+        "ar": {
+          "title": "تفريغ الصوتيات والترجمة والتدقيق",
+          "badge": "متعدد اللغات",
+          "items": [
+            "تفريغ التسجيلات الصوتية والمخطوطات إلى Word",
+            "الترجمة (العربية، الفرنسية، الإنجليزية)",
+            "التصحيح الإملائي والنحوي",
+            "إعادة الصياغة وتحسين الأسلوب"
+          ]
+        },
+        "en": {
+          "title": "Transcription, Translation & Proofreading",
+          "badge": "Multilingual",
+          "items": [
+            "Audio & handwritten notes to Word",
+            "Translation (Arabic, French, English)",
+            "Spelling & grammar correction",
+            "Style rewriting & paraphrasing"
+          ]
+        }
+      },
+      "tagSearch": "transcription traduction correction arabe francais anglais relecture audio ترجمة تدقيق translation proofreading"
+    },
+    {
+      "id": "eadmin-1",
+      "category": "eadmin",
+      "icon": "fa-laptop-code",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Inscriptions & Concours Officiels",
+          "badge": "E-Procédures",
+          "items": [
+            "Inscriptions universitaires & plateforme Progress",
+            "Concours de la fonction publique",
+            "Examens nationaux & diplômes",
+            "Suivi rigoureux des candidatures"
+          ]
+        },
+        "ar": {
+          "title": "التسجيلات والمسابقات الرسمية",
+          "badge": "إجراءات إلكترونية",
+          "items": [
+            "التسجيلات الجامعية ومنصة بروغرس",
+            "مسابقات الوظيف العمومي",
+            "الامتحانات الوطنية والشهادات",
+            "متابعة دقيقة لملفات الترشح"
+          ]
+        },
+        "en": {
+          "title": "Registrations & Official Exams",
+          "badge": "E-Procedures",
+          "items": [
+            "University registration & Progress portal",
+            "Civil service exams",
+            "National exams & certificates",
+            "Application tracking"
+          ]
+        }
+      },
+      "tagSearch": "inscription concours fonction publique universitaire examen etudiant progress تسجيل مسابقة جامعة registration exam"
+    },
+    {
+      "id": "eadmin-2",
+      "category": "eadmin",
+      "icon": "fa-calendar-check",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Prise de Rendez-vous Administratifs",
+          "badge": "Créneaux Rapides",
+          "items": [
+            "Créneaux administratifs publics & privés",
+            "Demandes de visa (TLScontact, VFS, BLS...)",
+            "Rendez-vous organismes officiels",
+            "Confirmation & impression des formulaires"
+          ]
+        },
+        "ar": {
+          "title": "حجز المواعيد الإدارية والتأشيرات",
+          "badge": "مواعيد سريعة",
+          "items": [
+            "مواعيد الهيئات العمومية والخاصة",
+            "طلبات التأشيرة (TLScontact, VFS, BLS...)",
+            "مواعيد المصالح الرسمية",
+            "تأكيد وطباعة الاستمارات"
+          ]
+        },
+        "en": {
+          "title": "Administrative & Visa Appointments",
+          "badge": "Fast Slots",
+          "items": [
+            "Public & private agency slots",
+            "Visa appointments (TLScontact, VFS, BLS...)",
+            "Official office bookings",
+            "Form confirmation & printing"
+          ]
+        }
+      },
+      "tagSearch": "rendez vous visa tls vfs bls creneau موعد فيزا appointment visa"
+    },
+    {
+      "id": "eadmin-3",
+      "category": "eadmin",
+      "icon": "fa-pen-to-square",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "E-Formulaires & Télé-Procédures",
+          "badge": "Numérique",
+          "items": [
+            "Remplissage rigoureux de formulaires en ligne",
+            "Numérisation & constitution de dossiers PDF",
+            "Envoi sécurisé sur plateformes ministérielles",
+            "Suivi des dossiers administratifs"
+          ]
+        },
+        "ar": {
+          "title": "الاستمارات الإلكترونية والملفات الرقمية",
+          "badge": "رقمي",
+          "items": [
+            "ملء الاستمارات الإلكترونية بدقة",
+            "المسح الضوئي وتجهيز ملفات PDF",
+            "الإرسال الآمن عبر المنصات الرسمية",
+            "متابعة وضعية الملفات الإدارية"
+          ]
+        },
+        "en": {
+          "title": "E-Forms & Online Procedures",
+          "badge": "Digital",
+          "items": [
+            "Accurate online form filling",
+            "Scanning & PDF file assembly",
+            "Secure portal submissions",
+            "Administrative file tracking"
+          ]
+        }
+      },
+      "tagSearch": "formulaire e-administration teleprocedure dossier scanner envoi استمارة ملف forms pdf"
+    },
+    {
+      "id": "eadmin-4",
+      "category": "eadmin",
+      "icon": "fa-envelope-circle-check",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Gestion de Comptes & E-mails",
+          "badge": "Sécurité",
+          "items": [
+            "Création & sécurisation de boîtes e-mail",
+            "Récupération de comptes ou mots de passe oubliés",
+            "Inscription sur plateformes officielles",
+            "Protection des accès"
+          ]
+        },
+        "ar": {
+          "title": "إدارة الحسابات والبريد الإلكتروني",
+          "badge": "أمان",
+          "items": [
+            "إنشاء وتأمين عناوين البريد الإلكتروني",
+            "استرجاع الحسابات وكلمات المرور المفقودة",
+            "التسجيل في المنصات الرسمية",
+            "حماية بيانات الدخول"
+          ]
+        },
+        "en": {
+          "title": "Account & Email Management",
+          "badge": "Security",
+          "items": [
+            "Creating & securing email accounts",
+            "Recovering lost accounts or passwords",
+            "Signing up on official portals",
+            "Access protection"
+          ]
+        }
+      },
+      "tagSearch": "email compte mot de passe oublie recuperation securite gmail ايميل حساب account recovery"
+    },
+    {
+      "id": "eadmin-5",
+      "category": "eadmin",
+      "icon": "fa-credit-card",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Paiement & Achats en Ligne",
+          "badge": "Assistance",
+          "items": [
+            "Paiement de factures électroniques",
+            "Achat de services en ligne & abonnements",
+            "Réservation de billets de transport / voyage",
+            "Accompagnement sécurisé"
+          ]
+        },
+        "ar": {
+          "title": "الدفع الإلكتروني والحجوزات عبر الإنترنت",
+          "badge": "مرافقة",
+          "items": [
+            "تسديد الفواتير الإلكترونية",
+            "شراء الخدمات والاشتراكات الرقمية",
+            "حجز تذاكر النقل والسفر",
+            "مرافقة آمنة أثناء العملية"
+          ]
+        },
+        "en": {
+          "title": "Online Payments & Bookings",
+          "badge": "Assistance",
+          "items": [
+            "Paying electronic bills",
+            "Buying online services & subscriptions",
+            "Travel & transport ticket booking",
+            "Guided checkout support"
+          ]
+        }
+      },
+      "tagSearch": "paiement achat carte billet facture virement internet دفع فواتير تذاكر payment tickets"
+    },
+    {
+      "id": "eadmin-6",
+      "category": "eadmin",
+      "icon": "fa-file-pdf",
+      "svgKey": "eadmin_portal",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Recherche Documentaire & Juridique",
+          "badge": "Recherche",
+          "items": [
+            "Articles scientifiques & revues",
+            "Textes de loi & journaux officiels",
+            "Formulaires officiels & spécimens",
+            "Téléchargement de documents rares"
+          ]
+        },
+        "ar": {
+          "title": "البحث الوثائقي والقانوني",
+          "badge": "بحث",
+          "items": [
+            "المقالات العلمية والمجلات الأكاديمية",
+            "النصوص القانونية والجرائد الرسمية",
+            "الاستمارات الرسمية والنماذج",
+            "تحميل الوثائق والملفات المتخصصة"
+          ]
+        },
+        "en": {
+          "title": "Document & Legal Research",
+          "badge": "Research",
+          "items": [
+            "Scientific articles & journals",
+            "Laws & official gazettes",
+            "Official forms & templates",
+            "Hard-to-find document downloads"
+          ]
+        }
+      },
+      "tagSearch": "recherche document article scientifique loi journal officiel pdf بحث علمي جريدة رسمية research legal"
+    },
+    {
+      "id": "imp-1",
+      "category": "impression",
+      "icon": "fa-print",
+      "svgKey": "print_scan",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Impression & Photocopie Haute Vitesse",
+          "badge": "A4 & A3",
+          "items": [
+            "Impression Noir & Blanc et Couleur",
+            "Formats A4, A3 sur papiers haute qualité",
+            "Tirage de grande quantité à grande vitesse",
+            "Duplication de documents"
+          ]
+        },
+        "ar": {
+          "title": "الطباعة والنسخ عالي السرعة",
+          "badge": "A4 و A3",
+          "items": [
+            "طباعة أبيض وأسود وملونة",
+            "مقاسات A4 و A3 على ورق عالي الجودة",
+            "سحب كميات كبيرة بسرعة عالية",
+            "نسخ وتكرار الوثائق"
+          ]
+        },
+        "en": {
+          "title": "High-Speed Printing & Copying",
+          "badge": "A4 & A3",
+          "items": [
+            "Black & white and color printing",
+            "A4 & A3 formats on quality paper",
+            "Fast high-volume print runs",
+            "Document duplication"
+          ]
+        }
+      },
+      "tagSearch": "impression photocopie tirage couleur noir blanc a4 a3 papier طباعة نسخ printing copying"
+    },
+    {
+      "id": "imp-2",
+      "category": "impression",
+      "icon": "fa-copy",
+      "svgKey": "print_scan",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Numérisation HD & OCR",
+          "badge": "Scan HD",
+          "items": [
+            "Scan haute définition en masse",
+            "Conversion OCR (Image vers texte éditable Word/PDF)",
+            "Archivage numérique structuré",
+            "Nettoyage d'images scannées"
+          ]
+        },
+        "ar": {
+          "title": "المسح الضوئي HD وتحويل OCR",
+          "badge": "سكانير HD",
+          "items": [
+            "مسح ضوئي عالي الدقة للوثائق والملفات",
+            "تحويل الصور إلى نص قابل للتعديل Word / PDF",
+            "أرشفة رقمية منظمة",
+            "تنقية وتحسين الصور الممسوحة"
+          ]
+        },
+        "en": {
+          "title": "HD Scanning & OCR",
+          "badge": "HD Scan",
+          "items": [
+            "High-definition batch scanning",
+            "OCR conversion to editable Word/PDF",
+            "Structured digital archiving",
+            "Scan cleanup & enhancement"
+          ]
+        }
+      },
+      "tagSearch": "scan numerisation ocr pdf word image scanner hd مسح ضوئي سكانير scan ocr"
+    },
+    {
+      "id": "imp-3",
+      "category": "impression",
+      "icon": "fa-book-open",
+      "svgKey": "print_scan",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Finition, Reliure & Plastification",
+          "badge": "Finition Pro",
+          "items": [
+            "Reliure à spirales (plastique / métal)",
+            "Reliure thermique pour mémoires",
+            "Plastification de documents (A4, A3, badges)",
+            "Découpe & façonnage"
+          ]
+        },
+        "ar": {
+          "title": "التشطيب والتسفير والتغليف الحراري",
+          "badge": "تشطيب احترافي",
+          "items": [
+            "تسفير حلزوني (بلاستيك / معدني)",
+            "تسفير حراري لمذكرات التخرج",
+            "تغليف الوثائق والبطاقات (A4, A3)",
+            "قص وتهذيب الأوراق"
+          ]
+        },
+        "en": {
+          "title": "Finishing, Binding & Lamination",
+          "badge": "Pro Finish",
+          "items": [
+            "Plastic or metal spiral binding",
+            "Thermal binding for theses",
+            "Document & badge lamination (A4, A3)",
+            "Trimming & finishing"
+          ]
+        }
+      },
+      "tagSearch": "reliure spirale plastique metal thermique plastification plastifier couverture تسفير تغليف binding lamination"
+    },
+    {
+      "id": "imp-4",
+      "category": "impression",
+      "icon": "fa-palette",
+      "svgKey": "print_scan",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Conception Graphique pour Impression",
+          "badge": "Design Pro",
+          "items": [
+            "Cartes de visite & cartes d'invitation",
+            "Dépliants (flyers), brochures & affiches",
+            "Étiquettes d'emballage & badges d'identification",
+            "Maquettes de devantures / vitrines de magasins"
+          ]
+        },
+        "ar": {
+          "title": "التصميم الغرافيكي للطباعة",
+          "badge": "تصميم احترافي",
+          "items": [
+            "بطاقات العمل وبطاقات الدعوة",
+            "المطويات (فلاير)، البروشورات والملصقات",
+            "ملصقات المنتجات وبطاقات التعريف",
+            "تصاميم واجهات ولافتات المحلات"
+          ]
+        },
+        "en": {
+          "title": "Graphic Design for Print",
+          "badge": "Pro Design",
+          "items": [
+            "Business & invitation cards",
+            "Flyers, brochures & posters",
+            "Product labels & ID badges",
+            "Storefront & signage mockups"
+          ]
+        }
+      },
+      "tagSearch": "carte de visite flyer affiche depliant badge devanture vitrine graphique design تصميم بطاقة flyer poster"
+    },
+    {
+      "id": "maint-1",
+      "category": "maintenance",
+      "icon": "fa-laptop-medical",
+      "svgKey": "pc_repair",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Diagnostic & Réparation PC",
+          "badge": "Matériel & Software",
+          "items": [
+            "Diagnostic pannes matériel/logiciel",
+            "Changement d'écran, clavier, batterie, connecteur",
+            "Passage au disque SSD ultra-rapide",
+            "Dépoussiérage & changement pâte thermique"
+          ]
+        },
+        "ar": {
+          "title": "تشخيص وإصلاح الحواسيب",
+          "badge": "عتاد وبرمجيات",
+          "items": [
+            "تشخيص أعطال العتاد والبرمجيات",
+            "تغيير الشاشة، لوحة المفاتيح، البطارية أو المنفذ",
+            "الترقية إلى قرص SSD فائق السرعة",
+            "تنظيف الغبار وتغيير المعجون الحراري"
+          ]
+        },
+        "en": {
+          "title": "PC Diagnostics & Repair",
+          "badge": "Hardware & Software",
+          "items": [
+            "Hardware & software fault diagnostics",
+            "Screen, keyboard, battery & port replacement",
+            "High-speed SSD upgrades",
+            "Dust cleaning & thermal paste renewal"
+          ]
+        }
+      },
+      "tagSearch": "reparation pc ordinateur portable ecran clavier batterie ssd disque dur pate thermique تصليح حاسوب laptop ssd repair"
+    },
+    {
+      "id": "maint-2",
+      "category": "maintenance",
+      "icon": "fa-mobile-screen-button",
+      "svgKey": "phone_repair",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Diagnostic & Réparation Smartphone",
+          "badge": "Mobiles",
+          "items": [
+            "Remplacement d'écrans & batteries d'origine",
+            "Réparation nappe de charge & connecteurs",
+            "Désoxydation suite à dégâts d'eau",
+            "Micro-soudure de base"
+          ]
+        },
+        "ar": {
+          "title": "تشخيص وإصلاح الهواتف الذكية",
+          "badge": "هواتف",
+          "items": [
+            "تغيير الشاشات والبطاريات",
+            "إصلاح فلات الشحن ومنافذ التوصيل",
+            "تنظيف وإزالة الأكسدة بعد تعرض الهاتف للماء",
+            "أعمال لحام دقيقة (Micro-soldering)"
+          ]
+        },
+        "en": {
+          "title": "Smartphone Diagnostics & Repair",
+          "badge": "Mobile",
+          "items": [
+            "Screen & battery replacement",
+            "Charging flex & connector repair",
+            "Water damage corrosion cleaning",
+            "Precision micro-soldering"
+          ]
+        }
+      },
+      "tagSearch": "telephone smartphone iphone samsung ecran batterie eau desoxydation chargeur تصليح هاتف phone screen battery"
+    },
+    {
+      "id": "maint-3",
+      "category": "maintenance",
+      "icon": "fa-sliders",
+      "svgKey": "windows_office",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Installation, Formatage & Configuration",
+          "badge": "Windows & Office",
+          "items": [
+            "Formatage & installation (Windows, Linux, macOS)",
+            "Mise à jour pilotes (drivers) & périphériques",
+            "Installation Pack Office (Word, Excel, PowerPoint)",
+            "Configuration réseau & Wi-Fi"
+          ]
+        },
+        "ar": {
+          "title": "تثبيت الأنظمة والتهيئة (Windows & Office)",
+          "badge": "ويندوز وأوفيس",
+          "items": [
+            "تهيئة وتثبيت أنظمة (Windows, Linux, macOS)",
+            "تحديث التعريفات (Drivers) والملحقات",
+            "تثبيت حزمة Office (Word, Excel, PowerPoint)",
+            "إعداد الشبكات و Wi-Fi"
+          ]
+        },
+        "en": {
+          "title": "OS Installation, Formatting & Setup",
+          "badge": "Windows & Office",
+          "items": [
+            "Formatting & installing Windows, Linux, macOS",
+            "Updating drivers & peripherals",
+            "Installing Office Suite (Word, Excel, PowerPoint)",
+            "Network & Wi-Fi setup"
+          ]
+        }
+      },
+      "tagSearch": "formatage windows macos linux office word excel powerpoint driver pilote wifi configuration فورمات ويندوز اوفيس windows drivers wifi"
+    },
+    {
+      "id": "maint-4",
+      "category": "maintenance",
+      "icon": "fa-shield-halved",
+      "svgKey": "pc_repair",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Sécurité, Nettoyage & Antivirus",
+          "badge": "Protection",
+          "items": [
+            "Suppression de virus, malwares & spyloggers",
+            "Nettoyage approfondi du système lent",
+            "Installation d'antivirus & pare-feu performant",
+            "Optimisation du démarrage"
+          ]
+        },
+        "ar": {
+          "title": "الأمان والتنظيف ومكافحة الفيروسات",
+          "badge": "حماية",
+          "items": [
+            "إزالة الفيروسات والبرمجيات الضارة",
+            "تنظيف عميق للنظام البطيء",
+            "تثبيت برامج الحماية وجدار الحماية",
+            "تسريع إقلاع النظام وتحسين الأداء"
+          ]
+        },
+        "en": {
+          "title": "Security, Cleanup & Antivirus",
+          "badge": "Protection",
+          "items": [
+            "Removing viruses, malware & spyware",
+            "Deep cleanup for slow systems",
+            "Antivirus & firewall installation",
+            "Startup & performance tuning"
+          ]
+        }
+      },
+      "tagSearch": "virus antivirus nettoyage spylogger securite lenti optimisation فيروسات حماية antivirus cleanup"
+    },
+    {
+      "id": "maint-5",
+      "category": "maintenance",
+      "icon": "fa-database",
+      "svgKey": "pc_repair",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Sauvegarde & Récupération de Données",
+          "badge": "Données",
+          "items": [
+            "Récupération de données effacées accidentellement",
+            "Extraction depuis disques dur défectueux",
+            "Sauvegarde automatisée sur Clé USB / Cloud",
+            "Transfert sécurisé de données"
+          ]
+        },
+        "ar": {
+          "title": "النسخ الاحتياطي واسترجاع البيانات",
+          "badge": "بيانات",
+          "items": [
+            "استرجاع الملفات المحذوفة عن طريق الخطأ",
+            "استخراج البيانات من الأقراص التالفة",
+            "نسخ احتياطي على فلاش ديسك أو السحابة",
+            "نقل آمن للبيانات والملفات"
+          ]
+        },
+        "en": {
+          "title": "Backup & Data Recovery",
+          "badge": "Data",
+          "items": [
+            "Recovering accidentally deleted files",
+            "Extracting data from faulty drives",
+            "USB or cloud backup setup",
+            "Safe data transfer"
+          ]
+        }
+      },
+      "tagSearch": "recuperation donnees fichier efface disque dur cle usb sauvegarde cloud استرجاع ملفات data recovery backup"
+    },
+    {
+      "id": "maint-6",
+      "category": "maintenance",
+      "icon": "fa-lock-open",
+      "svgKey": "phone_repair",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Déblocage & Flashage",
+          "badge": "Firmware & Mobile",
+          "items": [
+            "Déblocage réseau & compte de smartphones",
+            "Réinitialisation de mots de passe oubliés (PC/Tel)",
+            "Flashage & mise à jour de firmwares",
+            "Débloquage sécurisé"
+          ]
+        },
+        "ar": {
+          "title": "فك القفل وتفليش الأنظمة",
+          "badge": "سوفتوير وهواتف",
+          "items": [
+            "فك قفل الشبكة والحسابات للهواتف",
+            "إعادة ضبط كلمات المرور المنسية (حاسوب / هاتف)",
+            "تفليش وتحديث النظام (Firmware)",
+            "معالجة برمجية آمنة"
+          ]
+        },
+        "en": {
+          "title": "Unlocking & Flashing",
+          "badge": "Firmware & Mobile",
+          "items": [
+            "Phone network & account unlocking",
+            "Resetting forgotten PC/phone passwords",
+            "Firmware flashing & updates",
+            "Safe software servicing"
+          ]
+        }
+      },
+      "tagSearch": "deblocage flashage mot de passe compte google bypass firmware فلاش فك قفل firmware unlock"
+    },
+    {
+      "id": "acc-1",
+      "category": "accessoires",
+      "icon": "fa-headphones",
+      "svgKey": "accessories_gear",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Accessoires Téléphone & PC",
+          "badge": "High-Tech",
+          "items": [
+            "Coques, verres trempés & protections",
+            "Câbles, chargeurs rapides, écouteurs, casques",
+            "Souris, claviers, supports pour PC/Tel",
+            "Clés USB & cartes mémoire High-Speed"
+          ]
+        },
+        "ar": {
+          "title": "إكسسوارات الهاتف والحاسوب",
+          "badge": "تقنية",
+          "items": [
+            "أغطية واقية وزجاج حماية للشاشات",
+            "كابلات، شواحن سريعة وسماعات",
+            "فأرات، لوحات مفاتيح وحوامل",
+            "فلاش ديسك وبطاقات ذاكرة عالية السرعة"
+          ]
+        },
+        "en": {
+          "title": "Phone & PC Accessories",
+          "badge": "High-Tech",
+          "items": [
+            "Cases, tempered glass & screen protectors",
+            "Cables, fast chargers & headphones",
+            "Mice, keyboards & stands",
+            "High-speed USB drives & memory cards"
+          ]
+        }
+      },
+      "tagSearch": "accessoire coque verre trempe cable chargeur ecouteur souris clavier cle usb carte memoire اكسسوارات accessories charger usb"
+    },
+    {
+      "id": "acc-2",
+      "category": "accessoires",
+      "icon": "fa-box-archive",
+      "svgKey": "accessories_gear",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Consommables de Bureau",
+          "badge": "Fournitures",
+          "items": [
+            "Rames de papier (A4, A3) qualité supérieure",
+            "Cartouches d'encre & toners toutes marques",
+            "Pochettes, reliures & chemises",
+            "Fournitures de bureau essentielles"
+          ]
+        },
+        "ar": {
+          "title": "مستلزمات ومستهلكات المكتب",
+          "badge": "لوازم مكتبية",
+          "items": [
+            "رزم ورق (A4, A3) بجودة عالية",
+            "أحبار وطونر لمختلف الطابعات",
+            "حافظات أوراق، أغلفة تسفير وملفات",
+            "أدوات ومستلزمات مكتبية أساسية"
+          ]
+        },
+        "en": {
+          "title": "Office Consumables",
+          "badge": "Supplies",
+          "items": [
+            "Premium A4 & A3 paper reams",
+            "Ink cartridges & toners for major brands",
+            "Sheet protectors, covers & folders",
+            "Essential office supplies"
+          ]
+        }
+      },
+      "tagSearch": "papier rame cartouche encre toner pochette chemise fournitures ورق حبر مستلزمات paper ink toner"
+    },
+    {
+      "id": "acc-3",
+      "category": "accessoires",
+      "icon": "fa-sim-card",
+      "svgKey": "accessories_gear",
+      "customImage": "",
+      "i18n": {
+        "fr": {
+          "title": "Recharges & Cartes de Services",
+          "badge": "Recharges",
+          "items": [
+            "Recharges téléphoniques (Mobilis, Djezzy, Ooredoo...)",
+            "Cartes cadeaux & abonnements",
+            "Cartes de services en ligne",
+            "Service disponible instantanément"
+          ]
+        },
+        "ar": {
+          "title": "التعبئة وبطاقات الخدمات",
+          "badge": "تعبئة فورية",
+          "items": [
+            "تعبئة رصيد الهاتف (موبيليس، جيزي، أوريدو...)",
+            "بطاقات الهدايا والاشتراكات",
+            "بطاقات الخدمات الإلكترونية",
+            "خدمة متوفرة بشكل فوري"
+          ]
+        },
+        "en": {
+          "title": "Top-Ups & Service Cards",
+          "badge": "Instant Top-Up",
+          "items": [
+            "Mobile top-ups (Mobilis, Djezzy, Ooredoo...)",
+            "Gift cards & subscriptions",
+            "Online service cards",
+            "Instant availability"
+          ]
+        }
+      },
+      "tagSearch": "recharge flexy djezzy ooredoo mobilis carte cadeau abonnement فليكسي تعبئة top-up gift card"
     }
   ],
   "pricing": {
@@ -234,5 +1229,15 @@
         "basePrice": 950
       }
     ]
+  },
+  "config": {
+    "brandName": "CYB ∞ PRO",
+    "phonesDisplay": "+213 541 09 46 83 / +213 659 90 80 11",
+    "whatsappNumber": "213541094683",
+    "openingHours": "08:00 - 19:00",
+    "address": "مقابل جامعة الحقوق، الشلف",
+    "mapsUrl": "https://maps.app.goo.gl/hNP49oocmrHrzB3Z7",
+    "maintenanceMode": false,
+    "maintenanceUrl": "./mantenance.html"
   }
 }
