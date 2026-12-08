@@ -1887,6 +1887,7 @@
                 localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(siteConfig));
                 if (markSync) {
                     const nowTs = Date.now();
+                    localStorage.setItem('cybinfinitypro_local_edit_ts_v1', String(nowTs));
                     localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(nowTs));
                     const sig = computeStateSignature({ announcements, services: SERVICES_DATA, pricing: DEVIS_PRICING, config: siteConfig });
                     localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, sig);
@@ -3414,18 +3415,17 @@
         window.addEventListener('orientationchange', applyAutomaticDeviceAdaptation);
 
         // =========================================================================
-        // نظام التحديث التلقائي والمزامنة لجميع الزوار (Auto-Reload & Live Sync)
+        // نظام المزامنة المحلية والفورية بدون تحديث تلقائي للموقع
         // =========================================================================
         const SYNC_CHANNEL_NAME = 'cybinfinitypro_live_sync_v2';
         let syncChannel = null;
-        let isApplyingRemoteReload = false;
 
         try {
             if ('BroadcastChannel' in window) {
                 syncChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
                 syncChannel.onmessage = function(ev) {
                     if (ev && ev.data && ev.data.type === 'SYNC_UPDATE') {
-                        handleLiveUpdateDetected(false);
+                        refreshAllViewsInPlace();
                     }
                 };
             }
@@ -3435,6 +3435,7 @@
             const stamp = String(Date.now());
             try {
                 localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, stamp);
+                localStorage.setItem('cybinfinitypro_local_edit_ts_v1', stamp);
             } catch (e) {}
             if (syncChannel) {
                 try {
@@ -3455,58 +3456,65 @@
             return true;
         }
 
-        function handleLiveUpdateDetected(shouldHardReloadForVisitors = true) {
-            const isAdminModalOpen = !document.getElementById('adminModal')?.classList.contains('hidden');
-            const isAdminLoggedIn = sessionStorage.getItem(STORAGE_KEY_ADMIN_AUTH) === '1';
-
-            if (shouldHardReloadForVisitors && !isAdminModalOpen && !isAdminLoggedIn && !isApplyingRemoteReload) {
-                isApplyingRemoteReload = true;
-                window.location.reload();
-                return;
-            }
-
+        function refreshAllViewsInPlace() {
             loadSiteState();
             applySiteSettingsToDom();
             renderTopTicker();
             renderServices();
             updateDevisOptions();
+            renderDevisCart();
             enforceMaintenanceModeIfNeeded();
+            const isAdminDashOpen = !document.getElementById('adminDashboardBox')?.classList.contains('hidden');
+            if (isAdminDashOpen) {
+                renderAdminAnnouncementsList();
+                renderAdminServicesList();
+                renderAdminPricingList();
+                populateSettingsForm();
+            }
+        }
+
+        function handleLiveUpdateDetected(_shouldHardReloadUnused = false) {
+            refreshAllViewsInPlace();
         }
 
         async function checkRemoteConfigAndAutoSync(isInitialLoad = false) {
+            if (window.location.protocol === 'file:') return false;
             try {
-                const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
-                const resp = await fetch(cacheBuster, {
-                    cache: 'no-store',
-                    headers: {
-                        'Cache-Control': 'no-cache, no-store, must-revalidate',
-                        'Pragma': 'no-cache'
-                    }
-                });
+                const cacheBuster = `${REMOTE_CONFIG_URL}?v=${Date.now()}`;
+                const resp = await fetch(cacheBuster, { cache: 'no-store' });
                 if (!resp.ok) return false;
 
                 const parsed = await resp.json();
                 if (!parsed || typeof parsed !== 'object') return false;
 
-                const remoteSig = computeStateSignature(parsed);
-                const lastKnownSig = localStorage.getItem(STORAGE_KEY_LAST_REMOTE_HASH) || '';
-                const currentSig = computeStateSignature({
-                    announcements,
-                    services: SERVICES_DATA,
-                    pricing: DEVIS_PRICING,
-                    config: siteConfig
-                });
+                const remoteTs = Number(parsed.updatedAt || 0);
+                const localEditTs = Number(localStorage.getItem('cybinfinitypro_local_edit_ts_v1') || 0);
+                const lastAppliedRemoteTs = Number(localStorage.getItem('cybinfinitypro_last_remote_ts') || 0);
 
-                if (remoteSig !== currentSig || (lastKnownSig && remoteSig !== lastKnownSig)) {
-                    applyParsedConfigObject(parsed);
-                    localStorage.setItem(STORAGE_KEY_LAST_REMOTE_HASH, remoteSig);
-                    if (parsed.updatedAt) {
-                        localStorage.setItem(STORAGE_KEY_LAST_SYNC_TS, String(parsed.updatedAt));
+                // حماية التعديلات المحلية من الكتابة فوقها بملف بعيد أقدم
+                if (localEditTs > 0 && remoteTs > 0 && remoteTs <= localEditTs) {
+                    return false;
+                }
+
+                if (remoteTs > lastAppliedRemoteTs || (isInitialLoad && localEditTs === 0)) {
+                    const remoteSig = computeStateSignature(parsed);
+                    const currentSig = computeStateSignature({
+                        announcements,
+                        services: SERVICES_DATA,
+                        pricing: DEVIS_PRICING,
+                        config: siteConfig
+                    });
+                    if (remoteSig !== currentSig) {
+                        applyParsedConfigObject(parsed);
+                        localStorage.setItem('cybinfinitypro_last_remote_ts', String(remoteTs || Date.now()));
+                        if (!isInitialLoad) {
+                            refreshAllViewsInPlace();
+                        }
+                        return true;
                     }
-                    if (!isInitialLoad) {
-                        handleLiveUpdateDetected(true);
+                    if (remoteTs > 0) {
+                        localStorage.setItem('cybinfinitypro_last_remote_ts', String(remoteTs));
                     }
-                    return true;
                 }
             } catch (e) {}
             return false;
@@ -3521,7 +3529,7 @@
                 e.key === STORAGE_KEY_CONFIG ||
                 e.key === STORAGE_KEY_LAST_SYNC_TS
             ) {
-                handleLiveUpdateDetected(false);
+                refreshAllViewsInPlace();
             }
         });
 
@@ -3536,8 +3544,10 @@
         });
 
         setInterval(() => {
-            checkRemoteConfigAndAutoSync(false);
-        }, AUTO_SYNC_INTERVAL_MS);
+            if (document.visibilityState === 'visible') {
+                checkRemoteConfigAndAutoSync(false);
+            }
+        }, 30000);
 
         document.addEventListener('DOMContentLoaded', async () => {
             try {
