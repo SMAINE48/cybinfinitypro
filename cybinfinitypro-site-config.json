@@ -1,0 +1,238 @@
+{
+  "updatedAt": "2026-12-08T18:00:00Z",
+  "maintenanceMode": false,
+  "brandName": "CYB ∞ PRO",
+  "phone": "+213 541 09 46 83 / +213 659 90 80 11",
+  "whatsapp": "213541094683",
+  "address": "مقابل جامعة الحقوق، الشلف",
+  "openingHours": "08:00 - 19:00",
+  "mapsUrl": "https://maps.app.goo.gl/hNP49oocmrHrzB3Z7",
+  "announcements": [
+    {
+      "id": "ann-contact-promo",
+      "tag": {
+        "fr": "CONTACT CYB ∞ PRO",
+        "ar": "اتصل بـ CYB ∞ PRO",
+        "en": "CONTACT CYB ∞ PRO"
+      },
+      "text": {
+        "fr": "Contactez CYB ∞ PRO : Rédaction de mémoires, CV pro, impression HD & maintenance PC/Mobile",
+        "ar": "اتصل بـ CYB ∞ PRO : تحرير المذكرات، السير الذاتية، طباعة HD وصيانة الحواسيب والهواتف",
+        "en": "Contact CYB ∞ PRO: Theses, pro CVs, HD printing & PC/Mobile repair"
+      },
+      "image": "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80",
+      "link": "#contact",
+      "active": true
+    }
+  ],
+  "pricing": {
+    "secretariat": [
+      {
+        "id": "memoire",
+        "label": {
+          "fr": "Rédaction / Saisie Mémoire ou Thèse",
+          "ar": "تحرير / رقن مذكرة أو رسالة بحث",
+          "en": "Thesis / Dissertation Writing or Typing"
+        },
+        "basePrice": 150
+      },
+      {
+        "id": "cv",
+        "label": {
+          "fr": "Conception CV / Lettre de motivation",
+          "ar": "تصميم سيرة ذاتية / رسالة تحفيز",
+          "en": "CV / Cover Letter Design"
+        },
+        "basePrice": 800
+      },
+      {
+        "id": "powerpoint",
+        "label": {
+          "fr": "Présentation PowerPoint / Prezi",
+          "ar": "عرض تقديمي PowerPoint / Prezi",
+          "en": "PowerPoint / Prezi Presentation"
+        },
+        "basePrice": 200
+      },
+      {
+        "id": "excel",
+        "label": {
+          "fr": "Saisie / Tableau Excel automatisé",
+          "ar": "إدخال بيانات / جدول Excel آلي",
+          "en": "Automated Excel Sheet / Data Entry"
+        },
+        "basePrice": 500
+      },
+      {
+        "id": "traduction",
+        "label": {
+          "fr": "Traduction / Relecture de document",
+          "ar": "ترجمة / تدقيق ومراجعة وثيقة",
+          "en": "Document Translation / Proofreading"
+        },
+        "basePrice": 200
+      }
+    ],
+    "eadmin": [
+      {
+        "id": "inscription",
+        "label": {
+          "fr": "Inscription en ligne / Concours",
+          "ar": "تسجيل إلكتروني / مسابقة",
+          "en": "Online Registration / Exam"
+        },
+        "basePrice": 500
+      },
+      {
+        "id": "rdv",
+        "label": {
+          "fr": "Prise de Rendez-vous Visa / Admin",
+          "ar": "حجز موعد تأشيرة / إداري",
+          "en": "Visa / Admin Appointment Booking"
+        },
+        "basePrice": 1000
+      },
+      {
+        "id": "formulaire",
+        "label": {
+          "fr": "Remplissage E-Formulaire / Scan",
+          "ar": "ملء استمارة إلكترونية / مسح ضوئي",
+          "en": "E-Form Filling / Scanning"
+        },
+        "basePrice": 300
+      },
+      {
+        "id": "compte",
+        "label": {
+          "fr": "Création / Récupération de Compte",
+          "ar": "إنشاء / استرجاع حساب",
+          "en": "Account Creation / Recovery"
+        },
+        "basePrice": 400
+      }
+    ],
+    "impression": [
+      {
+        "id": "imp_bw",
+        "label": {
+          "fr": "Impression / Photocopie N&B (Page)",
+          "ar": "طباعة / نسخ أبيض وأسود (صفحة)",
+          "en": "B&W Printing / Copying (Page)"
+        },
+        "basePrice": 10
+      },
+      {
+        "id": "imp_color",
+        "label": {
+          "fr": "Impression Couleur (Page)",
+          "ar": "طباعة ملونة (صفحة)",
+          "en": "Color Printing (Page)"
+        },
+        "basePrice": 30
+      },
+      {
+        "id": "scan_ocr",
+        "label": {
+          "fr": "Numérisation HD / Scan OCR",
+          "ar": "مسح ضوئي HD / تحويل OCR",
+          "en": "HD Scan / OCR Conversion"
+        },
+        "basePrice": 20
+      },
+      {
+        "id": "reliure",
+        "label": {
+          "fr": "Reliure Spirale ou Thermique",
+          "ar": "تسفير حلزوني أو حراري",
+          "en": "Spiral or Thermal Binding"
+        },
+        "basePrice": 250
+      },
+      {
+        "id": "graphisme",
+        "label": {
+          "fr": "Conception Carte de Visite / Flyer",
+          "ar": "تصميم بطاقة عمل / فلاير",
+          "en": "Business Card / Flyer Design"
+        },
+        "basePrice": 1500
+      }
+    ],
+    "maintenance": [
+      {
+        "id": "formatage",
+        "label": {
+          "fr": "Formatage PC + Windows + Pack Office",
+          "ar": "تهيئة حاسوب + Windows + Office",
+          "en": "PC Formatting + Windows + Office"
+        },
+        "basePrice": 1500
+      },
+      {
+        "id": "ssd",
+        "label": {
+          "fr": "Installation Disque SSD + Migration",
+          "ar": "تركيب قرص SSD + نقل النظام",
+          "en": "SSD Installation + Migration"
+        },
+        "basePrice": 2000
+      },
+      {
+        "id": "diag_tel",
+        "label": {
+          "fr": "Changement Écran / Batterie Téléphone",
+          "ar": "تغيير شاشة / بطارية هاتف",
+          "en": "Phone Screen / Battery Replacement"
+        },
+        "basePrice": 1000
+      },
+      {
+        "id": "virus",
+        "label": {
+          "fr": "Suppression Virus + Nettoyage PC",
+          "ar": "إزالة فيروسات + تنظيف حاسوب",
+          "en": "Virus Removal + PC Cleanup"
+        },
+        "basePrice": 1200
+      },
+      {
+        "id": "donnees",
+        "label": {
+          "fr": "Récupération de Données Effacées",
+          "ar": "استرجاع البيانات المحذوفة",
+          "en": "Deleted Data Recovery"
+        },
+        "basePrice": 2500
+      }
+    ],
+    "accessoires": [
+      {
+        "id": "acc_tel",
+        "label": {
+          "fr": "Verre trempé / Coque / Câble rapide",
+          "ar": "زجاج حماية / غطاء / كابل سريع",
+          "en": "Screen Protector / Case / Fast Cable"
+        },
+        "basePrice": 500
+      },
+      {
+        "id": "acc_usb",
+        "label": {
+          "fr": "Clé USB / Carte Mémoire High-Speed",
+          "ar": "فلاش ديسك / بطاقة ذاكرة عالية السرعة",
+          "en": "High-Speed USB Drive / Memory Card"
+        },
+        "basePrice": 1200
+      },
+      {
+        "id": "acc_bur",
+        "label": {
+          "fr": "Rame Papier A4 / Fournitures",
+          "ar": "رزمة ورق A4 / مستلزمات مكتبية",
+          "en": "A4 Paper Ream / Office Supplies"
+        },
+        "basePrice": 950
+      }
+    ]
+  }
+}
